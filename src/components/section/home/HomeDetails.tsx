@@ -1,20 +1,21 @@
 import styles from './homeDetails.module.css'
 import HomeTypeWriter from './HomeTypeWriter';
-import { ResumeBtn, SocialLInk } from '@/components';
+import ResumeBtn from '@/components/button/ResumeBtn'
+import SocialLInk from '@/components/section/home/SocialLInk'
 import { socialLinks } from '@/constants';
 
 
 const HomeDetails = () => {
 
-  const resumeBtnCss = `text-moon text-lg whitespace-nowrap relative uppercase font-bold tracking-widest flex items-center justify-center py-2`;
+  const resumeBtnCss = `text-void text-lg whitespace-nowrap relative uppercase font-bold tracking-widest flex items-center justify-center py-2`;
 
 
   return (
     <div className={styles.homeDetailsContainer}>
       <div className={styles.homeDetailsContent}>
         <div className={styles.details}>
-          <h1 className={styles.greet}> Hi there 👋, I am </h1>
-          <h1 className={styles.name}> EZ Michael Yucor </h1>
+          <p className={styles.greet}>{"> hello, world. i am"}</p>
+          <h1 className={`${styles.name} glitch`} data-text="EZ Michael Yucor">EZ Michael <span>Yucor</span></h1>
           <h4 className={styles.position}> <HomeTypeWriter /> </h4>
         </div>
 

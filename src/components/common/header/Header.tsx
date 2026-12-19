@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { ResumeBtn } from "@/components";
+import ResumeBtn from "@/components/button/ResumeBtn";
 import { Link } from 'react-scroll';
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import './header.css'
@@ -9,6 +9,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
 import Menu from '@/assets/svg/shape/Menu';
@@ -38,10 +39,10 @@ const Header = () => {
   }
 
   return (
-    <header className={`${headerChange} header bg-moon/50 backdrop-blur-lg`}>
+    <header className={`${headerChange} header bg-void/70 backdrop-blur-md`}>
       <div className="container max-w-screen-2xl flex justify-between items-center gap-8">
 
-        <button onClick={handleScrollToTop} className={`brand`}>
+        <button type="button" onClick={handleScrollToTop} className={`brand`} aria-label="Scroll to top">
           {`<ezmichaely />`}
         </button>
 
@@ -81,15 +82,16 @@ const Header = () => {
         {!mediaQuery &&
           <Sheet >
             <SheetTrigger asChild>
-              <button className='lg:hidden border border-transparent hover:border-sun p-1'>
+              <button type="button" className='lg:hidden border border-transparent hover:border-cyan p-1' aria-label="Open menu">
                 <Menu color={colors.sun} size={24} />
               </button>
             </SheetTrigger>
 
             {/* //ignore ts-error */}
             <SheetContent side="right" className='h-full flex justify-center items-start '>
+              <SheetTitle className="sr-only">Navigation menu</SheetTitle>
               <div className='flex flex-col pt-8'>
-                <nav className='flex justify-center items-center gap-4 flex-col'>
+                <nav className='flex justify-center items-center gap-4 flex-col' aria-label="Mobile">
                   <SheetClose asChild>
                     <Link to="home" activeClass="navLinkMobileActive"
                       spy={true} smooth={true} offset={-76}

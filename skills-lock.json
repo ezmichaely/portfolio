@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "components": {
+      "source": "creativeslibrary/components",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "4f1c5e6665e450322ab5169a9fa0810c09ff1e55b6e6be33ae14bc2812e7fb17"
+    },
+    "configuring-image-optimization": {
+      "source": "djankies/claude-configs",
+      "sourceType": "github",
+      "skillPath": "nextjs-16/skills/configuring-image-optimization/SKILL.md",
+      "computedHash": "c76c5b71717aa459b267d12647c8975c1bcd1c86dd64e0957fb2b194ffbe0e26"
+    }
+  }
+}

@@ -1,78 +1,52 @@
 header {
-  @apply font-robotoSlab
+  @apply font-display
 }
 
 .header {
-  @apply w-screen flex justify-between py-4 select-none
-  fixed top-0 left-0 z-40 ease-linear duration-300
+  @apply w-screen flex justify-between py-3 select-none
+  fixed top-0 left-0 z-40 ease-linear duration-300 border-b border-cyan/20;
 }
 
 .brand {
-  @apply whitespace-nowrap text-2xl font-semibold tracking-wider text-sun drop-shadow-xl
+  @apply whitespace-nowrap text-xl md:text-2xl font-bold tracking-wider text-sun font-mono;
 }
 
 .navbar {
-  @apply w-fit hidden lg:flex justify-start items-center overflow-hidden
+  @apply w-fit hidden lg:flex justify-start items-center gap-6;
 }
 
 .navbarList {
-  -webkit-clip-path:polygon(16px 0, 100% 0, 100% 50px, calc(100% - 20px) 48px, calc(100% - 20px) 2000%, 0 2000%, 0 16px);
-  clip-path: polygon(16px 0, 100% 0, 100% 50px, calc(100% - 20px) 48px, calc(100% - 20px) 2000%, 0 2000%, 0 16px);
-
-
-  /* outline: 2px solid #your-border-color; */
-  @apply w-fit h-fit flex justify-end items-center flex-row gap-8 duration-200 bg-primary px-8 
-  
-
+  @apply w-fit h-fit flex justify-end items-center flex-row gap-8 px-2;
 }
 
 .navLink {
-  @apply cursor-pointer text-white text-lg
-    relative uppercase font-semibold tracking-widest
-    flex items-center justify-center py-2
-
-    md:w-fit md:px-0
-
-    /* md:before:content-[""] md:before:bg-sun md:before:h-[2px] md:before:w-full
-    md:before:absolute md:before:top-0 md:before:left-0 md:before:origin-left
-    md:before:duration-300 md:before:scale-x-0 */
-
-    md:after:content-[""] md:after:bg-sun md:after:h-[2px] md:after:w-full
-    md:after:absolute md:after:bottom-0 md:after:left-0 md:after:origin-right
-    md:after:duration-300 md:after:scale-x-0
-
-    /* md:hover:before:scale-x-100 */
-    md:hover:after:scale-x-100
-    md:hover:bg-transparent
+  @apply cursor-pointer text-lightWhite/80 text-base relative uppercase font-semibold tracking-[0.2em]
+    flex items-center justify-center py-2 hover:text-cyan transition-colors
+    after:content-[""] after:bg-cyan after:h-[2px] after:w-full after:absolute after:bottom-0 after:left-0
+    after:origin-left after:duration-300 after:scale-x-0 hover:after:scale-x-100;
 }
 
 .navLinkActive {
-  @apply text-white
-  /* md:before:scale-x-100  */
-  md:after:scale-x-100
-  md:bg-transparent
+  @apply text-cyan after:scale-x-100;
 }
 
 .navbarDownload {
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  @apply bg-sun text-moon hover:bg-sun/90 cursor-pointer px-8
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  @apply bg-sun text-void hover:bg-cyan cursor-pointer px-6 transition-colors;
 }
 
-
 .resumeDownload {
-  @apply text-moon text-lg whitespace-nowrap
-    relative uppercase font-bold tracking-widest
-    flex items-center justify-center
-    py-2
+  @apply text-void text-base whitespace-nowrap relative uppercase font-bold tracking-widest
+    flex items-center justify-center py-2;
 }
 
 .navLinkMobile {
-  @apply font-robotoSlab text-xl font-bold py-2 w-full text-center
-   bg-darkBlue text-white hover:bg-lightBlue cursor-pointer
+  @apply font-display text-xl font-bold py-3 w-full text-center border border-cyan/30
+   text-lightWhite hover:text-cyan hover:border-cyan cursor-pointer;
 }
 
+.navLinkMobileActive { @apply text-cyan border-cyan; }
+
 .navbarMobileDownload {
-  @apply bg-sun text-moon font-robotoSlab
-  hover:bg-sun/90 cursor-pointer px-8
+  @apply bg-sun text-void font-display hover:bg-cyan cursor-pointer px-8;
 }

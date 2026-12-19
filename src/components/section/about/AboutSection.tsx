@@ -1,6 +1,7 @@
 import { aboutParagraph } from '@/constants'
 import styles from './about.module.css'
-import { ProfileImage, Skills } from '@/components'
+import ProfileImage from '@/components/section/about/ProfileImage'
+import Skills from '@/components/section/about/Skills'
 
 
 const AboutSection = () => {

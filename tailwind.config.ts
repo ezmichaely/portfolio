@@ -25,7 +25,8 @@ const config = {
       },
       fontFamily: {
         poppins: ['var(--font-poppins)'],
-        robotoSlab: ['var(--font-robotoSlab)'],
+        display: ['var(--font-display)'],
+        mono: ['var(--font-mono)'],
       },
       backgroundImage: {
         hero: 'linear-gradient(180deg, rgba(26, 31, 51, 0) 60%, #1A1F33 120%)',
@@ -38,6 +39,9 @@ const config = {
         darkWhite: '#B0B9C2',
         lightWhite: '#EBEFF5',
         moon: '#1A1F33',
+        void: '#07080f',
+        cyan: '#00F0FF',
+        magenta: '#FF2BD6',
         sun: '#FCEE0A',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

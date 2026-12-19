@@ -1,19 +1,15 @@
-import Image from 'next/image'
 import styles from './home.module.css'
-import {
-  HomeDetails,
-  HomeImage
-} from '@/components'
+import HomeDetails from '@/components/section/home/HomeDetails'
+import HeroStage from '@/components/three/HeroStage'
 
 const HomeSection = () => {
   return (
     <section id='home' className={styles.homeSection}>
-      <div className={styles.homeContainer}>
-        <div className={styles.homeContent}>
-          <HomeDetails />
-          <HomeImage />
+      <div className={styles.homeContent}>
+        <HomeDetails />
+        <div className={styles.stage}>
+          <HeroStage />
         </div>
-        <div className={styles.homeOverlayBg} />
       </div>
     </section>
   )

@@ -40,7 +40,96 @@ import {
   GithubDesktop,
   VSCode
 } from "@/assets/svg"
-import { SkillsAndTechProps, SocialLinkProps } from "@/types"
+import {
+  lodongsite, norsuelcms, supermandiary, yugioh,
+  bvp, desXmas2, dwightTarp, dwightTshirt,
+  logoDucking, logoFrancyn, logoRems, tayokMenu,
+} from "@/assets/image"
+import { DesignProps, ProjectProps, SkillsAndTechProps, SocialLinkProps } from "@/types"
+
+export const contactEmail = "ezmichaely@gmail.com"
+
+export const projects: ProjectProps[] = [
+  {
+    key: "yugioh",
+    name: "Yu-Gi-Oh! Card Browser",
+    category: "Web App · Card Database",
+    img: yugioh,
+    repo: "yugioh-dwnldr",
+    desc: "A web UI for the whole Yu-Gi-Oh! database: search and filter cards by type, attribute, level and ATK, then download the card images you want.",
+    stack: ["Next.js", "TypeScript", "CSS"],
+    url: "https://yugioh-dwnldr.vercel.app",
+    github: "https://github.com/ezmichaely/yugioh-dwnldr",
+  },
+  {
+    key: "lodong",
+    name: "Lodong Co. Ltd.",
+    category: "Company Landing Page",
+    img: lodongsite,
+    repo: "lodong-site",
+    desc: "A landing page for a Korean tech company to showcase its finished projects, services and team.",
+    stack: ["Next.js", "Tailwind CSS", "HTML5"],
+    url: "https://lodongsite.vercel.app",
+    github: "https://github.com/ezmichaely/lodong-site",
+  },
+  {
+    key: "supermandiary",
+    name: "Superman Diary",
+    category: "Operations Platform",
+    img: supermandiary,
+    desc: "A platform covering communication, constructor and technician team oversight, order and contract management, technician scheduling, a CMS and even a raffle system for awarding tenants.",
+    stack: ["React", "Express", "Node.js", "Firebase", "Socket.IO"],
+  },
+  {
+    key: "norsuelcms",
+    name: "NORSU-eLCMS",
+    category: "Capstone · E-Learning",
+    img: norsuelcms,
+    repo: "norsu-elcms",
+    desc: "My college capstone: an e-learning platform with a social feed, messaging, content and class management, assignments and quizzes.",
+    stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    github: "https://github.com/ezmichaely/norsu-elcms",
+  },
+  {
+    key: "weeklycalendar",
+    name: "Weekly Calendar",
+    category: "Widget · Vanilla JS",
+    repo: "weeklycalendarjs",
+    desc: "A weekly calendar view with previous and next controls that also reports the week number within the month and within the year.",
+    stack: ["JavaScript", "HTML5", "CSS3"],
+    url: "https://codepen.io/ezmichaely/pen/xxJBEJd",
+    github: "https://github.com/ezmichaely/weeklycalendarjs",
+  },
+  {
+    key: "garbagecollection",
+    name: "Garbage Collection Info",
+    category: "Web App · CRUD",
+    repo: "garbagecollection.info",
+    desc: "A basic PHP CRUD application for managing garbage collection information.",
+    stack: ["PHP", "SCSS", "JavaScript"],
+    github: "https://github.com/ezmichaely/garbagecollection.info",
+  },
+  {
+    key: "arenabattle",
+    name: "Arena Battle",
+    category: "Game · C++",
+    repo: "arenabattle",
+    desc: "A text-based, turn-based battle game written in C++ during my first year of college, with accounts and an admin role.",
+    stack: ["C++"],
+    github: "https://github.com/ezmichaely/arenabattle",
+  },
+]
+
+export const designs: DesignProps[] = [
+  { key: "dwightTarp", title: "Campaign Tarpaulin", category: "Print", src: dwightTarp },
+  { key: "logoDucking", title: "Ducking Logo", category: "Branding", src: logoDucking },
+  { key: "desXmas2", title: "Christmas Poster", category: "Poster", src: desXmas2 },
+  { key: "bvp", title: "BVP Banner", category: "Banner", src: bvp },
+  { key: "logoFrancyn", title: "Francyn Logo", category: "Branding", src: logoFrancyn },
+  { key: "tayokMenu", title: "Tayok Menu", category: "Print", src: tayokMenu },
+  { key: "dwightTshirt", title: "Campaign T-Shirt", category: "Apparel", src: dwightTshirt },
+  { key: "logoRems", title: "REMS Logo", category: "Branding", src: logoRems },
+]
 
 export const socialLinks: SocialLinkProps[] = [
   {
@@ -98,11 +187,11 @@ export const socialLinks: SocialLinkProps[] = [
 
 
 export const aboutParagraph = [
-  `👋 Greetings! I'm <span>EZ Michael Yucor</span>, a passionate <span>web developer</span> hailing from the <span>Philippines</span>. My journey began as a graduate with a <span>Bachelor of Science in Information Technology</span>, marking the inception of my love for crafting remarkable digital experiences.`,
+  `👋 Hi — I'm <span>EZ Michael Yucor</span>, a <span>frontend developer</span> based in the <span>Philippines</span>. I studied <span>Information Technology (BSIT)</span> and build web interfaces that are clear, fast, and pleasant to use.`,
 
-  `🎨 My passion for <span>manhwa, manga, and anime</span> serves as a wellspring for creativity, inspiring my expertise in <span>design and web interactions</span>. Specializing in <span>crafting visually captivating and highly functional websites</span>, I proficiently utilize <span>HTML, CSS, and JavaScript</span> to breathe life into designs and elevate user experiences with frameworks like <span>React</span>. Beyond the front end, I seamlessly navigate back-end technologies such as <span>Node.js and MongoDB</span>, providing <span>end-to-end solutions</span> for a seamless development experience.`,
+  `💻 I work mainly with <span>HTML, CSS, JavaScript, TypeScript, and React</span> (including <span>Next.js</span>), with enough <span>Node.js</span> and <span>MongoDB</span> to ship full features when needed. I care about clean UI, solid interaction details, and code that stays maintainable.`,
 
-  `✉️ Feel free to explore my work, and <span>don't</span> hesitate to reach out. I'm always eager to discuss how we might bring your <span>web development visions</span> to reality! Whether it's refining <span>user interactions</span>, implementing <span>cutting-edge design elements</span>, or creating a <span>robust web presence</span>, I'm here to turn your ideas into <span>digital masterpieces</span>.`
+  `✉️ Browse the projects below, or reach out if you want to collaborate. I'm open to roles and builds that need a thoughtful frontend partner.`
 ];
 
 

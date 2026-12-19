@@ -1,37 +1,10 @@
-.profileContainer {
-  @apply w-full h-full flex justify-center items-start flex-col;
-}
-
-.imageContainer {
-  @apply w-full flex justify-center items-start;
-}
-.profileContent {
-  @apply relative
-  w-[370px] h-[390px]
-  sm:w-[400px] sm:h-[420px];
-}
-
-.profileImage {
-  @apply relative z-20
-  w-[370px] h-[390px]
-  sm:w-[400px] sm:h-[420px];
-}
-
-.profileBg {
-  @apply w-[370px] h-[370px]
-  sm:w-[400px] sm:h-[400px]
-  rounded-full bg-sun
-  absolute bottom-0 left-0 z-10;
-}
-
+.profileContainer { @apply w-full h-full flex justify-center items-start flex-col; }
+.imageContainer { @apply w-full flex justify-center items-start; }
+.profileContent { @apply relative w-[300px] sm:w-[380px] aspect-[4/5]; }
+.profileImage { @apply relative z-20 w-full h-auto; filter: drop-shadow(0 0 24px rgba(255,43,214,.35)); }
+.profileBg { @apply hidden; }
 .badge {
-  @apply text-sun tracking-wider font-medium text-sm bg-moon py-2 px-4 hover:bg-moon/90 select-none;
+  @apply font-mono text-cyan tracking-wider font-medium text-xs bg-void/90 border border-cyan/50 py-2 px-3 select-none;
 }
-
-.badgesContainer {
-  @apply mt-8 block md:hidden lg:block xl:hidden;
-}
-
-.badgesContent {
-  @apply w-full flex justify-center items-start flex-row flex-wrap gap-1;
-}
+.badgesContainer { @apply mt-8 block md:hidden lg:block xl:hidden; }
+.badgesContent { @apply w-full flex justify-center items-start flex-row flex-wrap gap-2; }

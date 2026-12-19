@@ -1,61 +1,46 @@
 .homeDetailsContainer {
-  @apply col-span-2 lg:col-span-1 
-  order-2 lg:order-1 h-full 
-  /* border */
-
-  bg-darkBlue 
-  lg:bg-transparent z-40
-
-  pb-32 lg:pb-0
+  @apply order-2 lg:order-1 z-20;
 }
 
 .homeDetailsContent {
-  @apply w-full h-full 
-  pl-[1rem] lg:pl-[2rem] xl:pl-[4rem] 
-  flex justify-center items-start flex-col 
-  gap-y-8 py-8 
+  @apply w-full px-4 lg:pl-[2rem] xl:pl-[4rem]
+  flex justify-center items-start flex-col gap-y-8;
 }
 
 .details {
-  @apply w-full space-y-4 
-  text-center lg:text-left
-  /* border border-red-600 */
+  @apply w-full space-y-3 text-center lg:text-left;
 }
 
 .greet {
-  @apply font-poppins font-bold text-5xl lg:text-6xl
-   text-lightWhite whitespace-nowrap
+  @apply font-mono text-sm md:text-base tracking-[0.25em] uppercase text-cyan;
 }
 
 .name {
-  @apply font-poppins font-bold text-6xl lg:text-7xl
-  text-sun xl:whitespace-nowrap
+  @apply font-display font-bold uppercase leading-[0.95] text-lightWhite
+  text-5xl sm:text-6xl xl:text-7xl;
+  text-shadow: 3px 0 0 rgba(255,43,214,.55), -3px 0 0 rgba(0,240,255,.55);
 }
+
+.name span { @apply text-sun; }
 
 .position {
-  @apply text-lightWhite whitespace-nowrap font-bold text-4xl font-robotoSlab
+  @apply font-mono text-lightWhite/90 whitespace-nowrap font-medium text-xl sm:text-2xl;
 }
-
 
 .socials {
-  @apply w-full flex justify-center lg:justify-start items-center gap-4
+  @apply w-full flex justify-center lg:justify-start items-center gap-4;
 }
 
-
 .btnDownloadContainer {
-  @apply w-full flex justify-center lg:justify-start items-center
+  @apply w-full flex justify-center lg:justify-start items-center;
 }
 
 .btnDownload {
-  -webkit-clip-path: polygon(0 16px, 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-  clip-path: polygon(0 16px, 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-  @apply w-fit bg-sun text-moon hover:bg-sun/90 cursor-pointer px-8 font-robotoSlab font-bold
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  @apply w-fit bg-sun text-void hover:bg-cyan cursor-pointer px-8 font-display font-bold transition-colors;
 }
 
 .resumeDownload {
-  @apply text-moon text-lg whitespace-nowrap
-    relative uppercase font-bold tracking-widest
-    flex items-center justify-center
-    py-2 
+  @apply text-void text-lg whitespace-nowrap uppercase font-bold tracking-widest
+    flex items-center justify-center py-2;
 }
-

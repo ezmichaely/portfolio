@@ -10,7 +10,7 @@ import {
 const Skills = () => {
   return (
     <div className={styles.skillContainer}>
-      <h3 className="font-robotoSlab">Skills and Technologies</h3>
+      <h3 className="font-display">Skills and Technologies</h3>
 
       {/* <div className={styles.skillContent}>
       </div> */}
@@ -19,7 +19,7 @@ const Skills = () => {
         <div className="w-full md:w-2/3">
           <Tabs defaultValue="frontend" className="col-span-2">
 
-            <TabsList className="grid w-full grid-cols-4 font-robotoSlab font-bold tracking-wider bg-moon">
+            <TabsList className="grid w-full grid-cols-4 font-display font-bold tracking-wider bg-void/80 border border-cyan/30">
               <TabsTrigger value="frontend">FRONTEND</TabsTrigger>
               <TabsTrigger value="backend">BACKEND</TabsTrigger>
               <TabsTrigger value="graphics">GRAPHICS</TabsTrigger>

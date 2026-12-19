@@ -1,7 +1,152 @@
-.container {
-  @apply py-10;
-}
+.container { @apply pb-0 relative z-20; }
+
+.content { @apply max-w-screen-2xl mx-auto px-4 lg:px-8 pb-24; }
 
 .title {
-  @apply font-poppins text-5xl font-bold tracking-wide text-center text-darkBlue uppercase;
+  @apply font-display text-4xl md:text-5xl font-bold tracking-[0.12em] text-center text-sun uppercase;
+}
+
+.list { @apply mt-16 flex flex-col gap-24 lg:gap-32; }
+
+.card { @apply grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center; }
+
+.media { @apply relative lg:col-span-7; }
+.cardReversed .media { @apply lg:order-2; }
+
+.mediaFrame {
+  @apply relative z-10 bg-void p-2 overflow-hidden border border-cyan/40;
+  box-shadow: 0 18px 50px -18px rgba(0,240,255,.35), 0 0 0 1px rgba(255,43,214,.15);
+}
+
+.mediaImage {
+  @apply w-full h-auto aspect-video object-cover object-top transition-transform duration-500 ease-out;
+}
+.card:hover .mediaImage { @apply scale-[1.03]; }
+
+.terminal {
+  @apply aspect-video w-full bg-void p-6 lg:p-8 font-mono text-sm lg:text-base text-lightWhite/90 space-y-1.5 overflow-hidden;
+}
+.terminal span { @apply text-sun mr-2; }
+.termOut { @apply text-cyan; }
+.caret { @apply inline-block w-2.5 h-5 bg-sun align-middle; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.details { @apply relative lg:col-span-5 flex flex-col items-start; }
+
+.category { @apply font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan; }
+.name { @apply mt-2 font-display text-3xl lg:text-4xl font-bold text-lightWhite; }
+.desc { @apply mt-5 bg-moon/70 border border-cyan/30 backdrop-blur-sm py-4 px-5 text-base lg:text-lg text-lightWhite/85 leading-relaxed max-w-[58ch]; }
+
+.stack { @apply mt-6 flex flex-wrap gap-2; }
+.chip { @apply bg-void text-sun border border-sun/40 font-mono text-xs font-bold uppercase tracking-widest px-3 py-1.5; }
+
+.actions { @apply mt-8 flex flex-wrap gap-4; }
+
+.btnLive, .btnCode {
+  @apply inline-flex items-center gap-2 px-6 py-3 font-display font-bold uppercase tracking-widest transition-colors duration-200;
+}
+.btnLive { @apply bg-sun text-void hover:bg-cyan; }
+.btnCode { @apply bg-transparent text-lightWhite border border-cyan/50 hover:border-sun hover:text-sun; }
+
+/* design gallery */
+
+.gallery {
+  @apply relative;
+}
+
+.galleryBody {
+  @apply bg-void/70 py-16;
+}
+
+.galleryContent {
+  @apply max-w-screen-2xl mx-auto px-4 lg:px-8;
+}
+
+.galleryHead {
+  @apply flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10;
+}
+
+.galleryKicker {
+  @apply font-display text-sm font-semibold uppercase tracking-[0.3em] text-darkWhite;
+}
+
+.galleryTitle {
+  @apply mt-2 font-poppins text-4xl lg:text-5xl font-bold uppercase text-sun;
+}
+
+.galleryNote {
+  @apply max-w-md text-darkWhite md:text-right;
+}
+
+.masonry {
+  @apply columns-2 md:columns-3 xl:columns-4 gap-4;
+}
+
+.tile {
+  @apply relative mb-4 block w-full break-inside-avoid overflow-hidden bg-lightWhite
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+}
+
+.tileImage {
+  @apply w-full h-auto transition-transform duration-500 ease-out;
+}
+
+.tile:hover .tileImage {
+  @apply scale-105;
+}
+
+.tileOverlay {
+  @apply absolute inset-x-0 bottom-0 flex items-center justify-between gap-2
+    bg-moon/90 px-3 py-2 text-left translate-y-full
+    transition-transform duration-300;
+}
+
+.tile:hover .tileOverlay,
+.tile:focus-visible .tileOverlay {
+  @apply translate-y-0;
+}
+
+.tileTitle {
+  @apply text-sm font-semibold text-lightWhite;
+}
+
+.tileCategory {
+  @apply font-display text-[10px] font-bold uppercase tracking-widest text-moon bg-sun px-2 py-0.5;
+}
+
+/* lightbox */
+
+.lightbox {
+  @apply m-auto w-full max-w-5xl bg-transparent p-4 backdrop:bg-moon/90 backdrop:backdrop-blur-sm;
+}
+
+.lightboxInner {
+  clip-path: polygon(0 16px, 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  @apply relative bg-moon p-3;
+}
+
+.lightboxImage {
+  @apply mx-auto w-full h-auto max-h-[75vh] object-contain;
+}
+
+.lightboxBar {
+  @apply mt-3 flex items-center justify-between gap-4 text-lightWhite;
+}
+
+.lightboxCaption {
+  @apply font-display text-sm;
+}
+
+.lightboxCaption strong {
+  @apply text-sun font-bold uppercase tracking-widest mr-2;
+}
+
+.lightboxControls {
+  @apply flex items-center gap-2;
+}
+
+.iconBtn {
+  @apply flex h-10 w-10 items-center justify-center border-2 border-lightWhite/40 text-lightWhite
+    hover:border-sun hover:text-sun transition-colors
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-sun;
 }
