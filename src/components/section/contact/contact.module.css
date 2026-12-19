@@ -1,0 +1,87 @@
+.section {
+  @apply relative z-20;
+  @apply py-24;
+}
+
+.content {
+  @apply max-w-screen-2xl mx-auto px-4 lg:px-8;
+}
+
+.panel {
+  @apply relative overflow-hidden bg-moon/70 border border-cyan/30 backdrop-blur-sm
+    grid grid-cols-1 lg:grid-cols-12 gap-10
+    px-6 py-12 sm:px-10 lg:px-16 lg:py-20;
+}
+
+.stripes {
+  @apply hidden lg:flex absolute -right-16 inset-y-0 flex-row gap-0;
+}
+
+.stripes span {
+  @apply block h-full w-[120px] -skew-x-[20deg];
+}
+
+.stripeLight { @apply bg-cyan/10; }
+.stripeBlue { @apply bg-magenta/25; }
+.stripeDark { @apply bg-cyan/20; }
+.stripes .stripeSun { @apply bg-sun w-[16px] ml-6; }
+
+.body {
+  @apply relative z-10 lg:col-span-8 flex flex-col items-start;
+}
+
+.kicker {
+  @apply font-display text-sm font-semibold uppercase tracking-[0.3em] text-darkWhite;
+}
+
+.title {
+  @apply mt-3 font-poppins text-4xl sm:text-5xl xl:text-6xl font-bold text-lightWhite leading-tight;
+}
+
+.title span {
+  @apply text-sun;
+}
+
+.lead {
+  @apply mt-6 max-w-xl text-lg text-lightWhite/80 leading-relaxed;
+}
+
+.emailRow {
+  @apply mt-10 flex flex-wrap items-center gap-3;
+}
+
+.emailBtn, .copyBtn {
+  @apply inline-flex items-center gap-2 py-3 font-display font-bold tracking-wider
+    transition-colors duration-200
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun;
+}
+
+.emailBtn {
+  @apply bg-sun text-void px-6 text-base sm:text-lg hover:bg-cyan break-all;
+}
+
+.copyBtn {
+  @apply bg-transparent border border-cyan/60 text-lightWhite px-5 uppercase text-sm hover:border-sun hover:text-sun;
+}
+
+.socials {
+  @apply mt-10 flex items-center gap-4;
+}
+
+.hud {
+  @apply relative z-10 lg:col-span-4 self-end
+    bg-void/80 border border-cyan/40
+    font-display divide-y divide-lightWhite/10;
+}
+
+.hudRow {
+  @apply flex items-center justify-between gap-6 px-5 py-4;
+}
+
+.hudRow dt {
+  @apply text-xs uppercase tracking-[0.25em] text-cyan font-mono;
+}
+
+.hudRow dd {
+  @apply text-lightWhite font-semibold;
+}

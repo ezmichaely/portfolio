@@ -1,0 +1,33 @@
+.aboutSection { @apply w-full relative z-30; }
+.topEdge, .botEdge { @apply hidden; }
+
+.aboutContainer { @apply py-20 w-full; }
+
+.content { @apply max-w-screen-2xl mx-auto text-lightWhite w-full px-4 lg:px-8; }
+
+.title {
+  @apply font-display text-4xl md:text-5xl font-bold tracking-[0.12em] text-center text-sun uppercase;
+}
+
+.details { @apply grid grid-cols-2 gap-8 lg:gap-14 my-12 items-center; }
+
+.profile { @apply col-span-2 lg:col-span-1 w-full h-full flex items-start justify-center; }
+
+.paragraphs {
+  @apply col-span-2 lg:col-span-1 space-y-6 text-lightWhite/90 font-light text-lg lg:text-xl
+  bg-moon/70 border border-cyan/30 backdrop-blur-sm p-6 lg:p-8 max-w-[68ch];
+  clip-path: polygon(0 18px, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.paragraphs p span { @apply text-sun font-medium; }
+
+.skillsAndTech { @apply w-full py-8; }
+.skillContainer { @apply w-full max-w-screen-2xl mx-auto px-4 lg:px-8; }
+.skillContainer h3 { @apply mb-6 text-lightWhite text-3xl font-semibold text-center tracking-wide; }
+.skillDiv { @apply col-span-8 lg:col-span-4 py-6; }
+.skillSection { @apply grid grid-cols-12 gap-6; }
+.skillCard {
+  @apply col-span-4 md:col-span-3 xl:col-span-2 flex justify-start items-center flex-col gap-y-2
+  bg-moon/70 border border-cyan/30 backdrop-blur-sm py-4 transition-colors hover:border-sun;
+}
+.skillCard p { @apply font-mono text-xs tracking-wider text-lightWhite w-full text-center; }
