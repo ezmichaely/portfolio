@@ -1,4 +1,4 @@
-import { backEnd, frontEnd, graphics, toolsTech, } from "@/constants"
+import { backEnd, frontEnd, toolsTech, } from "@/constants"
 import styles from './about.module.css'
 import {
   Tabs,
@@ -19,10 +19,9 @@ const Skills = () => {
         <div className="w-full md:w-2/3">
           <Tabs defaultValue="frontend" className="col-span-2">
 
-            <TabsList className="grid w-full grid-cols-4 font-display font-bold tracking-wider bg-void/80 border border-cyan/30">
+            <TabsList className="grid w-full grid-cols-3 font-display font-bold tracking-wider bg-void/80 border border-cyan/30">
               <TabsTrigger value="frontend">FRONTEND</TabsTrigger>
               <TabsTrigger value="backend">BACKEND</TabsTrigger>
-              <TabsTrigger value="graphics">GRAPHICS</TabsTrigger>
               <TabsTrigger value="tools">TOOLS</TabsTrigger>
             </TabsList>
 
@@ -53,20 +52,6 @@ const Skills = () => {
                   </div>
                 </div>
               </TabsContent>
-
-              <TabsContent className='' value="graphics">
-                <div className={styles.skillDiv}>
-                  <div className={styles.skillSection}>
-                    {graphics.map((data, index) => (
-                      <div key={index} className={styles.skillCard}>
-                        {data.icon}
-                        <p>{data.title}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </TabsContent>
-
               <TabsContent className='' value="tools">
                 <div className={styles.skillDiv}>
                   <div className={styles.skillSection}>

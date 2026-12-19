@@ -25,12 +25,6 @@ const ProfileImage = () => {
             </Badge>
           </div>
 
-          <div className='hidden md:block lg:hidden xl:block absolute top-40 z-50 -left-24'>
-            <Badge variant="outline" className={styles.badge}>
-              + Creative Design
-            </Badge>
-          </div>
-
           <div className='hidden md:block lg:hidden xl:block absolute top-72 z-50 -left-12'>
             <Badge variant="outline" className={styles.badge}>
               + Problem Solver

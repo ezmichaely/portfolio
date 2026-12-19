@@ -1,6 +1,5 @@
 import { projects } from '@/constants'
 import ProjectCard from './ProjectCard'
-import DesignGallery from './DesignGallery'
 import style from './project.module.css'
 
 const ProjectsSection = () => {
@@ -15,8 +14,6 @@ const ProjectsSection = () => {
           ))}
         </div>
       </div>
-
-      <DesignGallery />
     </section>
   )
 }

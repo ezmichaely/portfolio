@@ -9,10 +9,6 @@ const Badges = () => {
       </Badge>
 
       <Badge variant="outline" className={styles.badge}>
-        + Creative Design
-      </Badge>
-
-      <Badge variant="outline" className={styles.badge}>
         + Problem Solver
       </Badge>
 

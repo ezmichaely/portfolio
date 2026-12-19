@@ -42,10 +42,8 @@ import {
 } from "@/assets/svg"
 import {
   lodongsite, norsuelcms, supermandiary, yugioh,
-  bvp, desXmas2, dwightTarp, dwightTshirt,
-  logoDucking, logoFrancyn, logoRems, tayokMenu,
 } from "@/assets/image"
-import { DesignProps, ProjectProps, SkillsAndTechProps, SocialLinkProps } from "@/types"
+import { ProjectProps, SkillsAndTechProps, SocialLinkProps } from "@/types"
 
 export const contactEmail = "ezmichaely@gmail.com"
 
@@ -118,17 +116,6 @@ export const projects: ProjectProps[] = [
     stack: ["C++"],
     github: "https://github.com/ezmichaely/arenabattle",
   },
-]
-
-export const designs: DesignProps[] = [
-  { key: "dwightTarp", title: "Campaign Tarpaulin", category: "Print", src: dwightTarp },
-  { key: "logoDucking", title: "Ducking Logo", category: "Branding", src: logoDucking },
-  { key: "desXmas2", title: "Christmas Poster", category: "Poster", src: desXmas2 },
-  { key: "bvp", title: "BVP Banner", category: "Banner", src: bvp },
-  { key: "logoFrancyn", title: "Francyn Logo", category: "Branding", src: logoFrancyn },
-  { key: "tayokMenu", title: "Tayok Menu", category: "Print", src: tayokMenu },
-  { key: "dwightTshirt", title: "Campaign T-Shirt", category: "Apparel", src: dwightTshirt },
-  { key: "logoRems", title: "REMS Logo", category: "Branding", src: logoRems },
 ]
 
 export const socialLinks: SocialLinkProps[] = [
@@ -335,27 +322,6 @@ export const backEnd: SkillsAndTechProps[] = [
     icon: SQLite({ height: 50, radius: 20 }),
     title: 'SQLite',
   },
-]
-
-
-export const graphics: SkillsAndTechProps[] = [
-  {
-    icon: AdobeIllustrator({ height: 50, radius: 20 }),
-    title: 'Illustrator',
-  },
-  {
-    icon: AdobePhotoshop({ height: 50, radius: 20 }),
-    title: 'Photoshop',
-  },
-  {
-    icon: AdobeXD({ height: 50, radius: 20 }),
-    title: 'Adobe XD',
-  },
-  {
-    icon: Figma({ height: 50, radius: 20 }),
-    title: 'Figma',
-  },
-
 ]
 
 

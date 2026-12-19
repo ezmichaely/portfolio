@@ -26,7 +26,7 @@ const ContactSection = () => {
               Let&apos;s build something <span>remarkable.</span>
             </h2>
             <p className={styles.lead}>
-              Have a project, a role, or an idea that needs a sharp frontend and a designer&apos;s eye?
+              Have a project, a role, or an idea that needs a sharp, careful frontend?
               My inbox is open.
             </p>
 

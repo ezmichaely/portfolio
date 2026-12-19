@@ -41,10 +41,3 @@ export interface ProjectProps {
   url?: string,
   github?: string,
 }
-
-export interface DesignProps {
-  key: string,
-  title: string,
-  category: string,
-  src: StaticImageData,
-}
