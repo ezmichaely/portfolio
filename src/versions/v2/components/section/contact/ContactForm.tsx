@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 import { Send } from "lucide-react"
 import { contactEmail } from "@/versions/v2/constants/contact"
 import { Input } from "@/versions/v2/components/ui/input"
@@ -23,6 +24,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ContactForm = () => {
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   const clearError = (field: Field) =>
     setErrors((prev) => {
@@ -88,9 +90,14 @@ const ContactForm = () => {
               onChange={() => clearError("name")}
             />
             {errors.name && (
-              <p id="contact-name-error" className="text-sm font-medium text-red-700">
+              <motion.p
+                id="contact-name-error"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-sm font-medium text-red-700"
+              >
                 {errors.name}
-              </p>
+              </motion.p>
             )}
           </div>
 
@@ -109,9 +116,14 @@ const ContactForm = () => {
               onChange={() => clearError("email")}
             />
             {errors.email && (
-              <p id="contact-email-error" className="text-sm font-medium text-red-700">
+              <motion.p
+                id="contact-email-error"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-sm font-medium text-red-700"
+              >
                 {errors.email}
-              </p>
+              </motion.p>
             )}
           </div>
         </div>
@@ -129,22 +141,38 @@ const ContactForm = () => {
             onChange={() => clearError("message")}
           />
           {errors.message && (
-            <p id="contact-message-error" className="text-sm font-medium text-red-700">
+            <motion.p
+              id="contact-message-error"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-sm font-medium text-red-700"
+            >
               {errors.message}
-            </p>
+            </motion.p>
           )}
         </div>
 
-        <button
+        <motion.button
           type="submit"
+          whileHover={reduceMotion ? undefined : { y: -2 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 420, damping: 24 }}
           className="inline-flex w-full items-center justify-center gap-2 border-2 border-darkBlue bg-sun px-6 py-3 font-robotoSlab text-sm font-bold uppercase tracking-widest text-moon transition-colors hover:bg-darkBlue hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlue focus-visible:ring-offset-2 focus-visible:ring-offset-lightWhite disabled:pointer-events-none disabled:opacity-60"
         >
           <Send size={18} aria-hidden="true" />
           Send message
-        </button>
+        </motion.button>
 
         <p role="status" className="min-h-[1.25rem] text-center text-sm font-medium text-darkBlue">
-          {sent ? "Your email app should open with your message ready to send." : ""}
+          {sent && (
+            <motion.span
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-block"
+            >
+              Your email app should open with your message ready to send.
+            </motion.span>
+          )}
         </p>
       </form>
     </div>

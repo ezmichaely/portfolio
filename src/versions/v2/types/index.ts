@@ -30,6 +30,12 @@ export interface SkillsAndTechProps {
   title?: string,
 }
 
+export interface SkillGroupProps {
+  value: string
+  label: string
+  items: SkillsAndTechProps[]
+}
+
 export interface ProjectProps {
   key?: string
   name: string
