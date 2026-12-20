@@ -31,7 +31,7 @@ import {
   GithubDesktop,
   VSCode,
 } from "@/versions/v2/assets/svg"
-import { SkillsAndTechProps, SocialLinkProps } from "@/versions/v2/types"
+import { ProjectProps, SkillsAndTechProps, SocialLinkProps } from "@/versions/v2/types"
 
 export const socialLinks: SocialLinkProps[] = [
   {
@@ -53,6 +53,47 @@ export const socialLinks: SocialLinkProps[] = [
     title: "gmail",
     path: "mailto:ezmichaely@gmail.com",
     icon: Gmail({ height: 50, radius: 6 })
+  },
+]
+
+export const projectsData: ProjectProps[] = [
+  {
+    key: "lodong",
+    name: "Lodong.co.kr",
+    category: "Landing Page",
+    img: "/v2/projects/lodongSite.png",
+    desc: "A landing page for a tech company.",
+    url: "https://lodongsite.vercel.app",
+    stack: ["HTML5", "Next.js", "Tailwind CSS"],
+    github: "https://github.com/ezmichaely/lodongsite_",
+  },
+  {
+    key: "jungnanum",
+    name: "Jungnanum",
+    category: "Admin System",
+    img: "/v2/projects/jungnanum.png",
+    desc: "A landing page with an admin management system for adding products, plus a personality test questionnaire. Delivered to the client in vanilla JavaScript; I'm converting it to Next.js as a practice project (in progress).",
+    url: "https://jungnanum-git-main-ezmichaely.vercel.app/register",
+    stack: ["HTML5", "CSS3", "Bootstrap", "Sass", "JavaScript"],
+    github: "https://github.com/ezmichaely/ld.jungnanum",
+  },
+  {
+    key: "supermandiary",
+    name: "Superman Diary",
+    category: "Web App",
+    img: "/v2/projects/supermanDairy.png",
+    desc: "A management system for team communication, constructor and technician coordination, orders and contracts, scheduling and content management, with a raffle system for awarding prizes to tenants.",
+    stack: ["React", "Express.js", "Node.js", "Firebase", "Socket.IO"],
+    github: "https://github.com/ezmichaely/ld.supermandiary",
+  },
+  {
+    key: "norsuelcms",
+    name: "NORSU-eLCMS",
+    category: "E-Learning",
+    img: "/v2/projects/norsuelcms.png",
+    desc: "An e-learning platform for students that combines social and content management with assignments, quizzes and other classroom tools.",
+    stack: ["HTML5", "CSS3", "Bootstrap", "JavaScript", "PHP", "MySQL"],
+    github: "https://github.com/ezmichaely/norsu_elcms",
   },
 ]
 
