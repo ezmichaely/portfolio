@@ -30,6 +30,9 @@ const Home = () => (
           <Link href="/v4" className="inline-flex items-center gap-1 text-cyan hover:text-sun">
             See the 3D version (v4) <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
+          <Link href="/versions" className="text-lightWhite/60 hover:text-sun">
+            All versions
+          </Link>
         </div>
       </header>
 

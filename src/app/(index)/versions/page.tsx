@@ -3,7 +3,7 @@ const versions = [
   { href: "/v2", name: "v2", note: "v1 restructured in TypeScript" },
   { href: "/v3", name: "v3", note: "Blue and yellow redesign" },
   { href: "/v4", name: "v4", note: "Cyberpunk 3D (three.js)" },
-  { href: "/v5", name: "v5", note: "Plain and fast, text first" },
+  { href: "/", name: "v5 (main)", note: "Plain and fast, text first" },
 ];
 
 export default function Index() {

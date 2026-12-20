@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import "@/versions/v4/assets/globals.css";
 
 export const metadata: Metadata = {
-  title: "EZ Michael Yucor | Portfolio v5",
+  title: "EZ Michael Yucor | Portfolio",
   description: "Plain, fast version of the portfolio of EZ Michael Yucor",
 };
 
