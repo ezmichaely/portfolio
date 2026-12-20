@@ -11,9 +11,9 @@ const ProfileImage = () => {
       <div className={styles.imageContainer}>
         <div className={styles.profileContent}>
           <Image
-            src="/img/cyber-avatar.svg" width={480} height={600} unoptimized
+            src="/img/about-cyber.jpg" width={900} height={1194}
             alt="Portrait of EZ Michael Yucor"
-            className={styles.profileImage}
+            className={`${styles.profileImage} clip-corner`}
             sizes="(min-width: 640px) 400px, 370px"
             priority
           />
