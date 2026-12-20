@@ -1,0 +1,11 @@
+@config "../../../tailwind.config.ts";
+.profileContainer { @apply w-full h-full flex justify-center items-start flex-col; }
+.imageContainer { @apply w-full flex justify-center items-start; }
+.profileContent { @apply relative w-[300px] sm:w-[380px] aspect-[3/4]; }
+.profileImage { @apply relative z-20 w-full h-auto; border: 1px solid rgba(0,240,255,.4); box-shadow: 0 20px 50px -20px rgba(255,43,214,.45); }
+.profileBg { @apply hidden; }
+.badge {
+  @apply font-mono text-cyan tracking-wider font-medium text-xs bg-void/90 border border-cyan/50 py-2 px-3 select-none;
+}
+.badgesContainer { @apply mt-8 block md:hidden lg:block xl:hidden; }
+.badgesContent { @apply w-full flex justify-center items-start flex-row flex-wrap gap-2; }

@@ -4,14 +4,14 @@
   "rsc": true,
   "tsx": true,
   "tailwind": {
-    "config": "tailwind.config.ts",
-    "css": "src/assets/globals.css",
+    "config": "src/versions/v4/tailwind.config.ts",
+    "css": "src/versions/v4/assets/globals.css",
     "baseColor": "slate",
     "cssVariables": true,
     "prefix": ""
   },
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/twMerge"
+    "components": "@/versions/v4/components",
+    "utils": "@/versions/v4/lib/twMerge"
   }
 }
