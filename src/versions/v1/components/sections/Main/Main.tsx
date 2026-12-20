@@ -13,14 +13,14 @@ export default function Main() {
           <div className="flex flex-col justify-center gap-3 text-center font-markpro font-bold lg:justify-start lg:text-left">
             <h1 className="whitespace-normal">
               <span className="block text-4xl text-blues-dark sm:text-5xl lg:text-6xl">
-                Hi there <span aria-hidden="true">👋</span>, I am
+                Hi, I&rsquo;m
               </span>
               <span className="mt-1 block text-4xl leading-[1.05] text-blues-light sm:text-5xl lg:text-7xl">
                 EZ Michael Yucor
               </span>
             </h1>
             <p className="font-markpro text-xl text-mirage-dark sm:text-2xl">
-              Front-end Developer / UX Designer
+              Front-end Developer
             </p>
           </div>
 

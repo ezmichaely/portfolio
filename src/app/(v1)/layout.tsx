@@ -5,23 +5,24 @@ import { beaufort, markpro, inter } from "@/versions/v1/assets/fonts";
 import { Header, Footer } from "@/versions/v1/components/shared";
 
 export const metadata: Metadata = {
-  title: "EZ Michael Yucor | Front-end Developer & UX Designer",
+  title: "EZ Michael Yucor | Front-end Developer",
   description:
-    "Portfolio of EZ Michael Yucor, a front-end developer and UX designer building accessible, thoughtful web experiences.",
+    "Portfolio of EZ Michael Yucor, a front-end developer building web interfaces with React, Next.js, TypeScript and Tailwind CSS.",
   authors: [{ name: "EZ Michael Yucor" }],
   keywords: [
     "EZ Michael Yucor",
     "front-end developer",
-    "UX designer",
+    "web developer",
     "React",
     "Next.js",
     "TypeScript",
+    "Tailwind CSS",
     "portfolio",
   ],
   openGraph: {
-    title: "EZ Michael Yucor | Front-end Developer & UX Designer",
+    title: "EZ Michael Yucor | Front-end Developer",
     description:
-      "Portfolio of EZ Michael Yucor, a front-end developer and UX designer building accessible, thoughtful web experiences.",
+      "Portfolio of EZ Michael Yucor, a front-end developer building web interfaces with React, Next.js, TypeScript and Tailwind CSS.",
     type: "website",
     locale: "en_US",
   },

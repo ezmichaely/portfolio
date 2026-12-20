@@ -8,6 +8,8 @@ import HomeSection from "@/versions/v2/components/section/home/HomeSection";
 import AboutSection from "@/versions/v2/components/section/about/AboutSection";
 import ProjectsSection from "@/versions/v2/components/section/projects/ProjectSection";
 import ContactSection from "@/versions/v2/components/section/contact/ContactSection";
+import ContactInfo from "@/versions/v2/components/section/contact/ContactInfo";
+import ContactForm from "@/versions/v2/components/section/contact/ContactForm";
 
 import HomeImage from "@/versions/v2/components/section/home/HomeImage";
 import HomeDetails from "@/versions/v2/components/section/home/HomeDetails";
@@ -23,7 +25,8 @@ export {
   Header, Footer,
   ScrollToTop,
   HomeSection, AboutSection,
-  ProjectsSection, ContactSection,
+  ProjectsSection,
+  ContactSection, ContactInfo, ContactForm,
   HomeImage, HomeDetails,
   SocialLInk,
   HomeTypeWriter,
