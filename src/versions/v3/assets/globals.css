@@ -139,7 +139,7 @@ main, section {
 }
 .cyber-scan {
   position: fixed; inset: 0; z-index: 60; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
   mix-blend-mode: multiply;
 }
 main { z-index: 10; }
