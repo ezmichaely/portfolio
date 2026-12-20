@@ -1,44 +1,9 @@
 import {
   Facebook, Github, Gmail, LinkedIn,
-  Telegram, TwitterX, Discord, Skype,
-  Slack, Whatsapp,
-  HTML5,
-  CSS3,
-  Javascript,
-  Typescript,
-  JQuery,
-  Bootstrap,
-  TailwindCSS,
-  Sass,
-  ReactJS,
-  SvelteJS,
-  VueJS,
-  AngularJS,
-  NextJS,
-  NuxtJS,
-  PHP,
-  Laravel,
-  Java,
-  JavaSpringBoot,
-  Python,
-  Cplusplus,
-  ExpressJS,
-  NodeJS,
-  ViteJS,
-  NestJS,
-  MongoDB,
-  MySQL,
-  PostgresSQL,
-  SQLite,
-  Firebase,
-  Redux,
-  AdobeIllustrator,
-  AdobePhotoshop,
-  AdobeXD,
-  Figma,
-  Git,
-  GithubDesktop,
-  VSCode
+  HTML5, CSS3, Javascript, Typescript, TailwindCSS, ReactJS, NextJS,
+  ThreeJS, Gsap, FramerMotion, Redux, ViteJS, Bootstrap, Sass,
+  NodeJS, ExpressJS, Prisma, PostgresSQL, MySQL, SQLite, MongoDB, Firebase, PHP, Laravel,
+  Git, Vercel, Docker, Electron, VSCode, Figma,
 } from "@/assets/svg"
 import {
   lodongsite, norsuelcms, supermandiary, yugioh,
@@ -174,11 +139,11 @@ export const socialLinks: SocialLinkProps[] = [
 
 
 export const aboutParagraph = [
-  `👋 Hi — I'm <span>EZ Michael Yucor</span>, a <span>frontend developer</span> based in the <span>Philippines</span>. I studied <span>Information Technology (BSIT)</span> and build web interfaces that are clear, fast, and pleasant to use.`,
+  `I'm <span>EZ Michael Yucor</span>, a <span>web developer</span> from the <span>Philippines</span> with a BSIT degree. I build interfaces that are clear, fast and easy to use.`,
 
-  `💻 I work mainly with <span>HTML, CSS, JavaScript, TypeScript, and React</span> (including <span>Next.js</span>), with enough <span>Node.js</span> and <span>MongoDB</span> to ship full features when needed. I care about clean UI, solid interaction details, and code that stays maintainable.`,
+  `My day-to-day stack is <span>TypeScript, React and Next.js</span> with <span>Tailwind CSS</span>, backed by <span>Node.js</span> and <span>Prisma</span> when a project needs a database. I also enjoy motion and <span>3D on the web</span> with GSAP and Three.js.`,
 
-  `✉️ Browse the projects below, or reach out if you want to collaborate. I'm open to roles and builds that need a thoughtful frontend partner.`
+  `I'm open to roles and builds that need a careful frontend partner. Browse the work below or get in touch.`
 ];
 
 
@@ -203,7 +168,7 @@ export const aboutParagraph = [
 
 export const frontEnd: SkillsAndTechProps[] = [
   {
-    icon: HTML5({height: 50, radius: 20}),
+    icon: HTML5({ height: 50, radius: 20 }),
     title: 'HTML5',
   },
   {
@@ -212,68 +177,79 @@ export const frontEnd: SkillsAndTechProps[] = [
   },
   {
     icon: Javascript({ height: 50, radius: 20 }),
-    title: 'Javascript',
+    title: 'JavaScript',
   },
   {
     icon: Typescript({ height: 50, radius: 20 }),
-    title: 'Typescript',
-  },
-  {
-    icon: Bootstrap({ height: 50, radius: 20 }),
-    title: 'Bootstrap',
-  },
-  {
-    icon: TailwindCSS({ height: 50, radius: 20 }),
-    title: 'TailwindCSS',
-  },
-  {
-    icon: Sass({ height: 50, radius: 20 }),
-    title: 'Sass',
-  },
-  {
-    icon: JQuery({ height: 50, radius: 20 }),
-    title: 'JQuery',
+    title: 'TypeScript',
   },
   {
     icon: ReactJS({ height: 50, radius: 20 }),
-    title: 'ReactJS',
+    title: 'React',
   },
-  // {
-  //   icon: SvelteJS({ height: 50, radius: 20 }),
-  //   title: 'SvelteJS',
-  // },
-  // {
-  //   icon: VueJS({ height: 50, radius: 20 }),
-  //   title: 'VueJS',
-  // },
-  // {
-  //   icon: AngularJS({ height: 50, radius: 20 }),
-  //   title: 'AngularJS',
-  // },
   {
     icon: NextJS({ height: 50, radius: 20 }),
-    title: 'NextJS',
+    title: 'Next.js',
   },
-  // {
-  //   icon: NuxtJS({ height: 50, radius: 20 }),
-  //   title: 'NuxtJS',
-  // },
-  // {
-  //   icon: NestJS({ height: 50, radius: 20 }),
-  //   title: 'NestJS',
-  // },
+  {
+    icon: TailwindCSS({ height: 50, radius: 20 }),
+    title: 'Tailwind CSS',
+  },
+  {
+    icon: ThreeJS({ height: 50, radius: 20 }),
+    title: 'Three.js',
+  },
+  {
+    icon: Gsap({ height: 50, radius: 20 }),
+    title: 'GSAP',
+  },
+  {
+    icon: FramerMotion({ height: 50, radius: 20 }),
+    title: 'Framer Motion',
+  },
   {
     icon: Redux({ height: 50, radius: 20 }),
     title: 'Redux',
   },
   {
     icon: ViteJS({ height: 50, radius: 20 }),
-    title: 'ViteJS',
+    title: 'Vite',
   },
 ]
 
-
 export const backEnd: SkillsAndTechProps[] = [
+  {
+    icon: NodeJS({ height: 50, radius: 20 }),
+    title: 'Node.js',
+  },
+  {
+    icon: ExpressJS({ height: 50, radius: 20 }),
+    title: 'Express',
+  },
+  {
+    icon: Prisma({ height: 50, radius: 20 }),
+    title: 'Prisma',
+  },
+  {
+    icon: PostgresSQL({ height: 50, radius: 20 }),
+    title: 'PostgreSQL',
+  },
+  {
+    icon: MySQL({ height: 50, radius: 20 }),
+    title: 'MySQL',
+  },
+  {
+    icon: SQLite({ height: 50, radius: 20 }),
+    title: 'SQLite',
+  },
+  {
+    icon: MongoDB({ height: 50, radius: 20 }),
+    title: 'MongoDB',
+  },
+  {
+    icon: Firebase({ height: 50, radius: 20 }),
+    title: 'Firebase',
+  },
   {
     icon: PHP({ height: 50, radius: 20 }),
     title: 'PHP',
@@ -282,65 +258,32 @@ export const backEnd: SkillsAndTechProps[] = [
     icon: Laravel({ height: 50, radius: 20 }),
     title: 'Laravel',
   },
-  // {
-  //   icon: Java({ height: 50, radius: 20 }),
-  //   title: 'Java',
-  // },
-  // {
-  //   icon: JavaSpringBoot({ height: 50, radius: 20 }),
-  //   title: 'Java Spring Boot',
-  // },
-  // {
-  //   icon: Python({ height: 50, radius: 20 }),
-  //   title: 'Python',
-  // },
-  // {
-  //   icon: Cplusplus({ height: 50, radius: 20 }),
-  //   title: 'Cplusplus',
-  // },
-  {
-    icon: NodeJS({ height: 50, radius: 20 }),
-    title: 'NodeJS',
-  },
-  {
-    icon: ExpressJS({ height: 50, radius: 20 }),
-    title: 'ExpressJS',
-  },
-  {
-    icon: MongoDB({ height: 50, radius: 20 }),
-    title: 'MongoDB',
-  },
-  {
-    icon: MySQL({ height: 50, radius: 20 }),
-    title: 'MySQL',
-  },
-  // {
-  //   icon: PostgresSQL({ height: 50, radius: 20 }),
-  //   title: 'PostgresSQL',
-  // },
-  {
-    icon: SQLite({ height: 50, radius: 20 }),
-    title: 'SQLite',
-  },
 ]
 
-
 export const toolsTech: SkillsAndTechProps[] = [
-  {
-    icon: Firebase({ height: 50, radius: 20 }),
-    title: 'Firebase',
-  },
   {
     icon: Git({ height: 50, radius: 20 }),
     title: 'Git',
   },
   {
-    icon: GithubDesktop({ height: 50, radius: 20 }),
-    title: 'Github Desktop',
+    icon: Vercel({ height: 50, radius: 20 }),
+    title: 'Vercel',
+  },
+  {
+    icon: Docker({ height: 50, radius: 20 }),
+    title: 'Docker',
+  },
+  {
+    icon: Electron({ height: 50, radius: 20 }),
+    title: 'Electron',
+  },
+  {
+    icon: Figma({ height: 50, radius: 20 }),
+    title: 'Figma',
   },
   {
     icon: VSCode({ height: 50, radius: 20 }),
-    title: 'VSCode',
+    title: 'VS Code',
   },
 ]
 

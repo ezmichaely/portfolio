@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Header, Footer } from "@/components";
-import CyberBackdrop from "@/components/three/CyberBackdrop";
 import { poppins, display, mono } from "@/assets/fonts";
 import { Analytics } from '@vercel/analytics/react';
 import "@/assets/globals.css";
@@ -22,13 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cssFonts} suppressHydrationWarning>
       <body>
-        <CyberBackdrop />
-        <Header />
-        <main>
-          {children}
-        </main>
-        <Footer />
-        <div className="cyber-scan" aria-hidden="true" />
+        {children}
         <Analytics />
       </body>
     </html>

@@ -21,13 +21,103 @@
 
 .paragraphs p span { @apply text-sun font-medium; }
 
+/* ── Skills / tech matrix ───────────────────────────────── */
 .skillsAndTech { @apply w-full py-8; }
-.skillContainer { @apply w-full max-w-screen-2xl mx-auto px-4 lg:px-8; }
-.skillContainer h3 { @apply mb-6 text-lightWhite text-3xl font-semibold text-center tracking-wide; }
-.skillDiv { @apply col-span-8 lg:col-span-4 py-6; }
-.skillSection { @apply grid grid-cols-12 gap-6; }
-.skillCard {
-  @apply col-span-4 md:col-span-3 xl:col-span-2 flex justify-start items-center flex-col gap-y-2
-  bg-moon/70 border border-cyan/30 backdrop-blur-sm py-4 transition-colors hover:border-sun;
+.skillContainer { @apply mx-auto w-full max-w-screen-2xl px-4 lg:px-8; }
+
+.stackPanel {
+  @apply relative mx-auto w-full max-w-5xl border border-cyan/25 bg-void/60 px-4 py-6 backdrop-blur-sm sm:px-6 lg:px-8;
 }
-.skillCard p { @apply font-mono text-xs tracking-wider text-lightWhite w-full text-center; }
+.stackPanel::before {
+  content: "";
+  @apply pointer-events-none absolute -left-px -top-px h-7 w-7 border-l-2 border-t-2 border-sun;
+}
+.stackPanel::after {
+  content: "";
+  @apply pointer-events-none absolute -bottom-px -right-px h-7 w-7 border-b-2 border-r-2 border-cyan;
+}
+
+.stackHead { @apply flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-lightWhite/10 pb-4; }
+.stackKicker { @apply font-mono text-[10px] uppercase tracking-[0.35em] text-cyan; }
+.stackTitle { @apply mt-1 font-display text-2xl font-bold uppercase tracking-[0.1em] text-lightWhite sm:text-3xl; }
+.stackTitle span { @apply text-sun; }
+.stackStatus { @apply flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-darkWhite; }
+.stackDot { @apply inline-block h-2 w-2 rounded-full bg-sun; animation: stackPulse 1.8s steps(2, end) infinite; }
+
+.stackTabs {
+  @apply grid h-auto w-full grid-cols-3 gap-px rounded-none border border-cyan/20 bg-cyan/10 p-0
+  font-display font-bold tracking-wider;
+}
+.stackTab {
+  @apply relative flex h-auto items-center justify-center gap-2 rounded-none border-0 bg-void/90 px-2 py-3
+  font-display text-[11px] uppercase tracking-[0.18em] text-darkWhite transition-colors
+  hover:text-lightWhite data-[state=active]:bg-void data-[state=active]:text-sun data-[state=active]:shadow-none
+  sm:text-xs;
+}
+.stackTab::after {
+  content: "";
+  @apply absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-sun transition-transform duration-300;
+}
+.stackTab[data-state="active"]::after { @apply scale-x-100; }
+.tabIndex { @apply hidden font-mono text-[9px] tracking-widest text-cyan/60 xs:inline; }
+.tabCount { @apply font-mono text-[9px] tracking-widest text-darkWhite/60; }
+.stackTab[data-state="active"] .tabCount { @apply text-sun/80; }
+
+.stackContent { @apply mt-0 min-h-[230px] outline-none; }
+.stackGrid { @apply grid grid-cols-3 gap-2 py-5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6; }
+.stackCell {
+  @apply relative flex flex-col items-center justify-center gap-2 border border-cyan/15 bg-moon/40 px-2 py-4
+  transition-all duration-300 hover:-translate-y-0.5 hover:border-sun/70 hover:bg-moon/80
+  hover:shadow-[0_0_18px_-6px_rgba(0,240,255,0.5)];
+  animation: stackCellIn 0.45s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+.stackCell::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0 opacity-0;
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.16), transparent);
+  transform: translateY(-100%);
+}
+.stackCell:hover::after { @apply opacity-100; animation: stackScan 1s linear; }
+.cellIndex {
+  @apply absolute left-1.5 top-1 font-mono text-[9px] leading-none tracking-widest text-darkWhite/50
+  transition-colors;
+}
+.cellIcon { @apply flex h-10 w-10 items-center justify-center transition-transform duration-300; }
+.cellName {
+  @apply w-full break-words text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em]
+  text-lightWhite/80 transition-colors;
+}
+.stackCell:hover .cellIndex { @apply text-sun; }
+.stackCell:hover .cellIcon { @apply scale-110; }
+.stackCell:hover .cellName { @apply text-lightWhite; }
+
+.stackTicker {
+  @apply relative mt-1 overflow-hidden border-t border-lightWhite/10 pt-3;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.stackTrack {
+  @apply flex w-max font-mono text-[10px] uppercase tracking-[0.25em] text-darkWhite/60;
+  animation: stackTicker 36s linear infinite;
+}
+.stackTicker:hover .stackTrack { animation-play-state: paused; }
+.stackTrack span { @apply pr-6; }
+.stackTrack span::after { content: "//"; @apply pl-6 text-cyan/40; }
+
+@keyframes stackCellIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stackPulse { 50% { opacity: 0.15; } }
+@keyframes stackScan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+@keyframes stackTicker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stackDot, .stackTrack, .stackCell { animation: none; }
+  .stackCell::after { display: none; }
+}
