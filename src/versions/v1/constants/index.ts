@@ -34,13 +34,26 @@ import {
   mongodb,
   illustrator,
   lodong,
+  jungnanum,
   supermanDairy,
   norsuelcms,
+  desFiesta,
+  dwightTarp,
+  dwightTshirt,
+  infoSteamos,
+  logo_ducking,
+  logo_farmigs,
+  logo_rems,
+  tayok_menu,
+  tayok_opening,
+  tayok_sessionistas,
+  tayok_vibes,
 } from "@/versions/v1/assets/images";
 
 export interface FooterDetail {
   title: string;
   content: string;
+  href?: string;
 }
 
 export interface Social {
@@ -74,6 +87,11 @@ export interface Project {
   github?: string;
 }
 
+export interface GalleryDesign {
+  src: StaticImageData;
+  key: string;
+}
+
 export const footerDetails: FooterDetail[] = [
   {
     title: "Name",
@@ -82,10 +100,12 @@ export const footerDetails: FooterDetail[] = [
   {
     title: "Contact",
     content: "+6392 6831 1909",
+    href: "tel:+639268311909",
   },
   {
     title: "Email",
     content: "ezmichaely@gmail.com",
+    href: "mailto:ezmichaely@gmail.com",
   },
 ];
 
@@ -203,11 +223,32 @@ export const techStacks: TechStack[] = [
     width: 30,
   },
   {
+    key: "cpp",
+    name: "C++",
+    icon: cplusplus,
+    height: 30,
+    width: 30,
+  },
+  {
     key: "php",
     name: "PHP",
     icon: php,
     height: 30,
     width: 50,
+  },
+  {
+    key: "laravel",
+    name: "Laravel",
+    icon: laravel,
+    height: 30,
+    width: 30,
+  },
+  {
+    key: "xampp",
+    name: "XAMPP",
+    icon: xampp,
+    height: 30,
+    width: 30,
   },
   {
     key: "mysql",
@@ -229,6 +270,13 @@ export const techStacks: TechStack[] = [
     name: "GIT",
     url: "https://git-scm.com/",
     icon: git,
+    height: 30,
+    width: 30,
+  },
+  {
+    key: "github_desktop",
+    name: "GITHUB DESKTOP",
+    icon: githubLogo,
     height: 30,
     width: 30,
   },
@@ -273,6 +321,15 @@ export const projectsData: Project[] = [
     github: "https://github.com/ezmichaely/lodongsite_",
   },
   {
+    key: "jungnanum",
+    name: "Jungnanum",
+    img: jungnanum,
+    desc: "A landing page with complete an admin management system. This facilitated the addition of products and incorporated a personality test questionnaire. (already submitted to client using vanilla js, practice converting it in nextjs (unfinished))",
+    url: "https://jungnanum-git-main-ezmichaely.vercel.app/register",
+    stack: ["HTML5", "CSS3", "BOOTSTRAP", "SASS", "JAVASCRIPT"],
+    github: "https://github.com/ezmichaely/ld.jungnanum",
+  },
+  {
     key: "supermandiary",
     name: "Superman Diary",
     img: supermanDairy,
@@ -288,4 +345,18 @@ export const projectsData: Project[] = [
     stack: ["HTML5", "CSS3", "BOOTSTRAP", "JAVASCRIPT", "PHP", "MYSQL"],
     github: "https://github.com/ezmichaely/norsu_elcms",
   },
+];
+
+export const galleryDesigns: GalleryDesign[] = [
+  { src: desFiesta, key: "desFiesta" },
+  { src: dwightTarp, key: "dwightTarp" },
+  { src: dwightTshirt, key: "dwightTshirt" },
+  { src: infoSteamos, key: "infoSteamos" },
+  { src: logo_ducking, key: "logo_ducking" },
+  { src: logo_farmigs, key: "logo_farmigs" },
+  { src: logo_rems, key: "logo_rems" },
+  { src: tayok_menu, key: "tayok_menu" },
+  { src: tayok_opening, key: "tayok_opening" },
+  { src: tayok_sessionistas, key: "tayok_sessionistas" },
+  { src: tayok_vibes, key: "tayok_vibes" },
 ];

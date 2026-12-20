@@ -1,51 +1,99 @@
-import type { Config } from "tailwindcss";
-import forms from "@tailwindcss/forms";
+import type { Config } from "tailwindcss"
+import animate from "tailwindcss-animate"
 
-const config: Config = {
-  darkMode: "class",
+const config = {
+  darkMode: ["class"],
   content: [
-    "./src/versions/v2/**/*.{ts,tsx}",
-    "./src/app/(v2)/**/*.{ts,tsx}",
+    './src/versions/v2/**/*.{ts,tsx}',
+    './src/app/(v2)/**/*.{ts,tsx}',
   ],
+  prefix: "",
   theme: {
-    extend: {
-      height: {
-        "360": "360px",
+    container: {
+      center: true,
+      padding: {
+        DEFAULT: '1rem',
+        lg: '2rem',
+        xl: '4rem',
       },
-      width: {
-        "360": "360px",
+    },
+    extend: {
+      screens: {
+        'xs': '430px',
+        "3xl": "1920px"
       },
       fontFamily: {
-        beaufort: ["var(--font-beaufort)"],
-        markpro: ["var(--font-markpro)"],
-        inter: ["var(--font-inter)"],
-      },
-      screens: {
-        "3xl": "1920px",
-      },
-      colors: {
-        blues: {
-          light: "#3163C4",
-          dark: "#193263",
-        },
-        accent: "#D9D9D9",
-        plum: {
-          neon: "#C213EE",
-          bluish: "#723BE5",
-          blue: "#4C16BF",
-        },
-        mirage: {
-          light: "#1C1C27",
-          dark: "#191924",
-        },
+        poppins: ['var(--font-poppins)'],
+        robotoSlab: ['var(--font-robotoSlab)'],
       },
       backgroundImage: {
-        submit: "linear-gradient(90deg, #3163C4 0%, #193263 101.7%)",
-        reverse: "linear-gradient(90deg, #193263 0%, #3163C4 101.7%)",
+        hero: 'linear-gradient(180deg, rgba(26, 31, 51, 0) 60%, #1A1F33 120%)',
+        topEdge: 'url("/v2/svg/EdgePaperTop.svg")',
+        botEdge: 'url("/v2/svg/EdgePaperBot.svg")',
+      },
+      colors: {
+        darkBlue: '#00367A',
+        lightBlue: '#044E9E',
+        darkWhite: '#B0B9C2',
+        lightWhite: '#EBEFF5',
+        moon: '#1A1F33',
+        sun: '#FCEE0A',
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [forms({ strategy: "base" })],
-};
+  plugins: [animate],
+} satisfies Config
 
-export default config;
+export default config

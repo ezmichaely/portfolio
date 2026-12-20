@@ -38,8 +38,20 @@ import typescript from "~/v1/stacks/typescript.svg";
 import vscode from "~/v1/stacks/vscode.svg";
 import xampp from "~/v1/stacks/xampp.svg";
 import lodong from "~/v1/projects/lodongSite.png";
+import jungnanum from "~/v1/projects/jungnanum.png";
 import supermanDairy from "~/v1/projects/supermanDairy.png";
 import norsuelcms from "~/v1/projects/norsuelcms.png";
+import desFiesta from "~/v1/designs/desFiesta.jpg";
+import dwightTarp from "~/v1/designs/dwightTarp.jpg";
+import dwightTshirt from "~/v1/designs/dwightTshirt.jpg";
+import infoSteamos from "~/v1/designs/infoSteamos.jpg";
+import logo_ducking from "~/v1/designs/logo_ducking.png";
+import logo_farmigs from "~/v1/designs/logo_farmigs.png";
+import logo_rems from "~/v1/designs/logo_rems.png";
+import tayok_menu from "~/v1/designs/tayok_menu.jpg";
+import tayok_opening from "~/v1/designs/tayok_opening.jpg";
+import tayok_sessionistas from "~/v1/designs/tayok_sessionistas.jpg";
+import tayok_vibes from "~/v1/designs/tayok_vibes.jpg";
 
 export {
   heroImage,
@@ -82,6 +94,18 @@ export {
   vscode,
   xampp,
   lodong,
+  jungnanum,
   supermanDairy,
   norsuelcms,
+  desFiesta,
+  dwightTarp,
+  dwightTshirt,
+  infoSteamos,
+  logo_ducking,
+  logo_farmigs,
+  logo_rems,
+  tayok_menu,
+  tayok_opening,
+  tayok_sessionistas,
+  tayok_vibes,
 };

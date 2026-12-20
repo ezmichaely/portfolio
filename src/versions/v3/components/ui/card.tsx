@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/versions/v3/lib/utils"
+import { cn } from "@/versions/v3/lib/twMerge"
 
 const Card = React.forwardRef<
   HTMLDivElement,

@@ -1,11 +1,11 @@
 import * as React from "react";
 import { cn } from "@/versions/v1/lib/utils";
 
-function Badge({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
+function Badge({ className, ...props }: React.ComponentPropsWithoutRef<"span">) {
   return (
-    <div
+    <span
       className={cn(
-        "rounded-full border border-blues-dark bg-blues-light/20 px-3 py-1 font-inter text-xs font-medium uppercase text-blues-dark",
+        "inline-flex items-center rounded-full border border-blues-light/40 bg-blues-light/10 px-2.5 py-0.5 font-inter text-[11px] font-semibold uppercase tracking-wide text-blues-dark",
         className,
       )}
       {...props}

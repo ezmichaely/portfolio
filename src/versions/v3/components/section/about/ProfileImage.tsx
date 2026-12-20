@@ -1,37 +1,37 @@
 import Image from 'next/image'
-import { profileImage } from '@/versions/v3/assets/image'
 import { Badge } from '@/versions/v3/components/ui/badge'
-import Badges, { badgeClass } from '@/versions/v3/components/section/about/Badges'
-
-const floating = 'absolute z-50 hidden md:block lg:hidden xl:block'
+import Badges from '@/versions/v3/components/section/about/Badges'
 
 const floatingBadges = [
-  { label: '+ Responsive Design', pos: 'top-12 -left-20' },
-  { label: '+ Creative Design', pos: 'top-40 -left-24' },
-  { label: '+ Problem Solver', pos: 'top-72 -left-12' },
-  { label: '+ Cross-Browser Compatibility', pos: 'top-12 -right-24' },
-  { label: '+ Attention to Details', pos: 'top-48 -right-28' },
-  { label: '+ Search Engine Optimization (SEO)', pos: 'top-[21rem] -right-24' },
+  { label: '+ Responsive Design', position: 'top-12 -left-20' },
+  { label: '+ Problem Solver', position: 'top-72 -left-12' },
+  { label: '+ Cross-Browser Compatibility', position: 'top-12 -right-24' },
+  { label: '+ Attention to Details', position: 'top-48 -right-28' },
+  { label: '+ Search Engine Optimization (SEO)', position: 'top-[21rem] -right-24' },
 ]
 
 const ProfileImage = () => {
   return (
-    <div className='flex h-full w-full flex-col items-start justify-center'>
-      <div className='flex w-full items-start justify-center'>
-        <div className='relative h-[390px] w-[370px] sm:h-[420px] sm:w-[400px]'>
-          <Image src={profileImage} alt="Profile Picture"
-            className='relative z-20 h-[390px] w-[370px] sm:h-[420px] sm:w-[400px]' />
-          <div className='absolute bottom-0 left-0 z-10 h-[370px] w-[370px] rounded-full bg-sun sm:h-[400px] sm:w-[400px]' />
+    <div className="flex h-full w-full flex-col items-start justify-center">
+      <div className="flex w-full items-start justify-center">
+        <div className="relative aspect-[3/4] w-[300px] sm:w-[380px]">
+          <Image
+            src="/img/about-cyber.jpg" width={900} height={1194}
+            alt="Portrait of EZ Michael Yucor"
+            className="clip-corner relative z-20 h-auto w-full border border-cyan/40 shadow-[0_20px_50px_-20px_rgba(255,43,214,.45)]"
+            sizes="(min-width: 640px) 400px, 370px"
+            priority
+          />
 
-          {floatingBadges.map(({ label, pos }) => (
-            <div key={label} className={`${floating} ${pos}`}>
-              <Badge variant="outline" className={badgeClass}>{label}</Badge>
+          {floatingBadges.map(({ label, position }) => (
+            <div key={label} className={`absolute z-50 hidden md:block lg:hidden xl:block ${position}`}>
+              <Badge variant="hud">{label}</Badge>
             </div>
           ))}
         </div>
       </div>
 
-      <div className='mt-8 block md:hidden lg:block xl:hidden'>
+      <div className="mt-8 block md:hidden lg:block xl:hidden">
         <Badges />
       </div>
     </div>

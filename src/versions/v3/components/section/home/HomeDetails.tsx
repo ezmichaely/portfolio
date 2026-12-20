@@ -1,27 +1,32 @@
 import HomeTypeWriter from './HomeTypeWriter'
-import { ResumeBtn, SocialLInk } from '@/versions/v3/components'
+import ResumeBtn from '@/versions/v3/components/button/ResumeBtn'
+import SocialLInk from '@/versions/v3/components/section/home/SocialLInk'
 import { socialLinks } from '@/versions/v3/constants'
 
-const resumeBtnCss = 'relative flex items-center justify-center whitespace-nowrap py-2 text-lg font-bold uppercase tracking-widest text-moon'
+const resumeBtnCss = 'flex items-center justify-center whitespace-nowrap py-2 text-lg font-bold uppercase tracking-widest text-void'
 
 const HomeDetails = () => {
   return (
-    <div className='order-2 z-40 col-span-2 h-full bg-darkBlue pb-32 lg:order-1 lg:col-span-1 lg:bg-transparent lg:pb-0'>
-      <div className='flex h-full w-full flex-col items-start justify-center gap-y-8 py-8 pl-[1rem] lg:pl-[2rem] xl:pl-[4rem]'>
-        <div className='w-full space-y-4 text-center lg:text-left'>
-          <h1 className='whitespace-nowrap font-poppins text-5xl font-bold text-lightWhite lg:text-6xl'> Hi there 👋, I am </h1>
-          <h1 className='font-poppins text-6xl font-bold text-sun lg:text-7xl xl:whitespace-nowrap'> EZ Michael Yucor </h1>
-          <h4 className='whitespace-nowrap font-robotoSlab text-4xl font-bold text-lightWhite'> <HomeTypeWriter /> </h4>
+    <div className="order-2 z-20 lg:order-1">
+      <div className="flex w-full flex-col items-start justify-center gap-y-8 px-4 lg:pl-[2rem] xl:pl-[4rem]">
+        <div className="w-full space-y-3 text-center lg:text-left">
+          <p className="font-mono text-sm uppercase tracking-[0.25em] text-cyan md:text-base">{"> hello, world. i am"}</p>
+          <h1
+            className="glitch font-display text-5xl font-bold uppercase leading-[0.95] text-lightWhite [text-shadow:3px_0_0_rgba(255,43,214,.55),-3px_0_0_rgba(0,240,255,.55)] sm:text-6xl xl:text-7xl"
+            data-text="EZ Michael Yucor">
+            EZ Michael <span className="text-sun">Yucor</span>
+          </h1>
+          <h4 className="whitespace-nowrap font-mono text-xl font-medium text-lightWhite/90 sm:text-2xl"> <HomeTypeWriter /> </h4>
         </div>
 
-        <div className='flex w-full items-center justify-center gap-4 lg:justify-start'>
-          {socialLinks.map((data) => (
-            <SocialLInk key={data.title} title={data.title} path={data.path} icon={data.icon} />
+        <div className="flex w-full items-center justify-center gap-4 lg:justify-start">
+          {socialLinks.map((data, index) => (
+            <SocialLInk key={index} title={data.title} path={data.path} icon={data.icon} />
           ))}
         </div>
 
-        <div className='flex w-full items-center justify-center lg:justify-start'>
-          <div className='w-fit cursor-pointer bg-sun px-8 font-robotoSlab font-bold text-moon [clip-path:polygon(0_16px,16px_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%)] hover:bg-sun/90'>
+        <div className="flex w-full items-center justify-center lg:justify-start">
+          <div className="w-fit cursor-pointer bg-sun px-8 font-display font-bold text-void transition-colors [clip-path:polygon(0_14px,14px_0,100%_0,100%_calc(100%_-_14px),calc(100%_-_14px)_100%,0_100%)] hover:bg-cyan">
             <ResumeBtn classnames={resumeBtnCss} />
           </div>
         </div>

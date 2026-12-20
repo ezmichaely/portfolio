@@ -9,12 +9,20 @@
   @apply box-border;
 }
 
+html {
+  @apply scroll-smooth;
+}
+
 body {
-  @apply relative min-h-screen w-screen overflow-x-hidden bg-mirage-dark bg-cover bg-no-repeat text-white;
+  @apply relative min-h-screen w-full overflow-x-hidden bg-mirage-dark bg-cover bg-no-repeat text-white antialiased;
 }
 
 main {
-  @apply my-[96px] flex flex-col items-center justify-start;
+  @apply mt-24 flex flex-col items-center justify-start;
+}
+
+::selection {
+  @apply bg-blues-light text-white;
 }
 
 ::-webkit-scrollbar {
@@ -32,4 +40,10 @@ main {
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-gradient-to-t from-blues-light to-blues-dark opacity-80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

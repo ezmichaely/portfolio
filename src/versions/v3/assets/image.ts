@@ -1,4 +1,15 @@
-import heroImage from '~/v3/img/hero.webp'
-import profileImage from '~/v3/img/prof5.png'
+import heroImage from '~/img/hero.webp';
+import profileImage from '~/img/prof5.png'
 
-export { heroImage, profileImage }
+
+import lodongsite from '~/web/lodongsite.webp';
+import norsuelcms from '~/web/norsuelcms.webp';
+import yugioh from '~/web/yugioh.jpg';
+import supermandiary from '~/web/supermandairy.webp';
+
+export {
+  heroImage, profileImage,
+
+  lodongsite, norsuelcms, supermandiary, yugioh,
+
+}

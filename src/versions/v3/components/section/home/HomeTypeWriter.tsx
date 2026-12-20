@@ -7,11 +7,7 @@ const HomeTypeWriter = () => {
     <Typewriter
       words={[
         '<Frontend Developer />',
-        // '<Web Developer />',
-        // '<Web Designer />',
-        '<Graphics Designer />',
-        '<UX Designer />',
-        '<Manga Reader />'
+        '<Manga Reader />',
       ]}
       cursor
       loop={true}

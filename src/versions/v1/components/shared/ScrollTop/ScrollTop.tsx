@@ -13,8 +13,9 @@ export default function ScrollTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsVisible(window.scrollY > 100);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsVisible(window.scrollY > 300);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -23,18 +24,16 @@ export default function ScrollTop() {
   };
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Scroll back to top"
       className={cn(
-        "fixed bottom-5 right-5 opacity-0 transition-opacity duration-300",
-        isVisible && "opacity-100",
+        "fixed bottom-5 right-5 z-50 rounded-full border-2 border-white bg-mirage-dark p-3 shadow-lg transition-all duration-300 hover:bg-blues-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-mirage-dark",
+        isVisible ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-2 opacity-0",
       )}
     >
-      <button
-        onClick={scrollToTop}
-        className="rounded-lg border-2 border-white bg-mirage-dark p-3 outline-none hover:bg-mirage-light"
-      >
-        <Image src={ScrollToTop} alt="scroll to top" height={15} />
-      </button>
-    </div>
+      <Image src={ScrollToTop} alt="" height={18} className="h-[18px] w-auto" />
+    </button>
   );
 }
