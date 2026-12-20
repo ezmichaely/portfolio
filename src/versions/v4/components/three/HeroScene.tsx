@@ -44,14 +44,14 @@ const frag = /* glsl */`
     float b = texture2D(uMap, uv - vec2(split, 0.0)).b;
     vec3 col = vec3(r, g, b);
     // lift shadows/midtones, keep highlights from clipping
-    col = pow(col, vec3(0.85)) * uBoost;
+    col = pow(col, vec3(0.62)) * uBoost;
     float scan = 0.97 + 0.03 * sin(uv.y * 900.0 + uTime * 2.0);
     col *= scan;
     // rim light hugging the frame edge, cyan at the top fading to magenta at the bottom
     vec2 edgeDist = min(vUv, 1.0 - vUv);
     float edge = 1.0 - smoothstep(0.0, 0.045, min(edgeDist.x, edgeDist.y));
     vec3 rim = mix(vec3(0.0, 0.94, 1.0), vec3(1.0, 0.17, 0.84), vUv.y);
-    col += rim * edge * 0.55;
+    col += rim * edge * 0.8;
     // fade to transparent at the bottom so the figure sits in the page
     float fade = smoothstep(0.0, 0.22, uv.y);
     gl_FragColor = vec4(col, fade);
@@ -66,7 +66,7 @@ const Portrait = ({ onReady }: { onReady: () => void }) => {
   const uniforms = useMemo(() => ({
     uMap: { value: map },
     uTime: { value: 0 },
-    uBoost: { value: 1.18 },
+    uBoost: { value: 1.65 },
     uPointer: { value: new THREE.Vector2() },
   }), [map])
   const rings = useRef<THREE.Group>(null)
