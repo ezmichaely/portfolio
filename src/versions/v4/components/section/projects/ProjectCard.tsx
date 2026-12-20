@@ -2,7 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { ProjectProps } from '@/versions/v4/types'
-import styles from './project.module.css'
+import { buttonVariants } from '@/versions/v4/components/ui/button'
+import { Badge } from '@/versions/v4/components/ui/badge'
+import { cn } from '@/versions/v4/lib/twMerge'
 
 const GitHubIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -15,49 +17,55 @@ interface ProjectCardProps {
   index: number,
 }
 
+const actionCls = 'px-6 py-3 uppercase tracking-widest'
+
 const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const reversed = index % 2 === 1
 
   return (
-    <article className={`${styles.card} ${reversed ? styles.cardReversed : ''}`}>
-      <div className={styles.media}>
-        <div className={`${styles.mediaFrame} clip-corner`}>
+    <article className="group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className={cn('relative lg:col-span-7', reversed && 'lg:order-2')}>
+        <div className="clip-corner relative z-10 overflow-hidden border border-cyan/40 bg-void p-2 shadow-[0_18px_50px_-18px_rgba(0,240,255,.35),0_0_0_1px_rgba(255,43,214,.15)]">
           {project.img ? (
             <Image src={project.img} alt={`${project.name} screenshot`}
-              className={styles.mediaImage} placeholder="blur"
+              className="aspect-video h-auto w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              placeholder="blur"
               sizes="(min-width: 1024px) 58vw, 100vw" />
           ) : (
-            <div className={styles.terminal} role="img" aria-label={`${project.name} repository summary`}>
-              <p><span>$</span> git clone ezmichaely/{project.repo}</p>
-              <p><span>$</span> cat stack.txt</p>
-              {project.stack.map((t) => <p key={t} className={styles.termOut}>{t}</p>)}
-              <p><span>$</span> <i className={styles.caret} /></p>
+            <div className="aspect-video w-full space-y-1.5 overflow-hidden bg-void p-6 font-mono text-sm text-lightWhite/90 lg:p-8 lg:text-base"
+              role="img" aria-label={`${project.name} repository summary`}>
+              <p><span className="mr-2 text-sun">$</span> git clone ezmichaely/{project.repo}</p>
+              <p><span className="mr-2 text-sun">$</span> cat stack.txt</p>
+              {project.stack.map((t) => <p key={t} className="text-cyan">{t}</p>)}
+              <p><span className="mr-2 text-sun">$</span> <i className="inline-block h-5 w-2.5 animate-blink bg-sun align-middle motion-reduce:animate-none" /></p>
             </div>
           )}
         </div>
       </div>
 
-      <div className={styles.details}>
-        <p className={styles.category}>{project.category}</p>
-        <h3 className={styles.name}>{project.name}</h3>
-        <p className={styles.desc}>{project.desc}</p>
+      <div className="relative flex flex-col items-start lg:col-span-5">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan">{project.category}</p>
+        <h3 className="mt-2 font-display text-3xl font-bold text-lightWhite lg:text-4xl">{project.name}</h3>
+        <p className="mt-5 max-w-[58ch] border border-cyan/30 bg-moon/70 px-5 py-4 text-base leading-relaxed text-lightWhite/85 backdrop-blur-sm lg:text-lg">{project.desc}</p>
 
-        <ul className={styles.stack} aria-label={`${project.name} tech stack`}>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.name} tech stack`}>
           {project.stack.map((tech) => (
-            <li key={tech} className={`${styles.chip} clip-corner-sm`}>{tech}</li>
+            <li key={tech}>
+              <Badge className="clip-corner-sm rounded-none border-sun/40 bg-void px-3 py-1.5 font-mono font-bold uppercase tracking-widest text-sun">{tech}</Badge>
+            </li>
           ))}
         </ul>
 
-        <div className={styles.actions}>
+        <div className="mt-8 flex flex-wrap gap-4">
           {project.url &&
             <Link href={project.url} target="_blank" rel="noopener noreferrer"
-              className={`${styles.btnLive} clip-btn`}>
+              className={cn(buttonVariants(), actionCls)}>
               Live Site <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           }
           {project.github &&
             <Link href={project.github} target="_blank" rel="noopener noreferrer"
-              className={`${styles.btnCode} clip-btn`}>
+              className={cn(buttonVariants({ variant: 'outline' }), actionCls)}>
               <GitHubIcon /> Source
             </Link>
           }

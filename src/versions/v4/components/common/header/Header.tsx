@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import ResumeBtn from "@/versions/v4/components/button/ResumeBtn";
 import { Link } from 'react-scroll';
 import { useMediaQuery } from "@/versions/v4/hooks/useMediaQuery";
-import './header.css'
 import {
   Sheet,
   SheetClose,
@@ -14,13 +13,24 @@ import {
 } from "@/versions/v4/components/ui/sheet"
 import Menu from '@/versions/v4/assets/svg/shape/Menu';
 import { colors } from '@/versions/v4/constants/colors';
+import { cn } from '@/versions/v4/lib/twMerge';
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
+gsap.registerPlugin(ScrollToPlugin);
+
+const navItems = [
+  { to: 'home', label: 'HOME', offset: -76 },
+  { to: 'about', label: 'ABOUT', offset: 0 },
+  { to: 'projects', label: 'PROJECTS', offset: 0 },
+  { to: 'contact', label: 'CONTACT', offset: 0 },
+];
+
+const navLink = "relative flex cursor-pointer items-center justify-center py-2 text-base font-semibold uppercase tracking-[0.2em] text-lightWhite/80 transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-cyan after:duration-300 after:content-[''] hover:text-cyan hover:after:scale-x-100 [&.active]:text-cyan [&.active]:after:scale-x-100";
+const navLinkMobile = "w-full cursor-pointer border border-cyan/30 py-3 text-center font-display text-xl font-bold text-lightWhite hover:border-cyan hover:text-cyan [&.active]:border-cyan [&.active]:text-cyan";
+const resumeDownload = "relative flex items-center justify-center whitespace-nowrap py-2 text-base font-bold uppercase tracking-widest text-void";
+
 const Header = () => {
-
-  gsap.registerPlugin(ScrollToPlugin);
-
 
   const mediaQuery = useMediaQuery(1024);
   const [headerChange, setHeaderChange] = useState('shadow-none');
@@ -39,97 +49,60 @@ const Header = () => {
   }
 
   return (
-    <header className={`${headerChange} header bg-void/70 backdrop-blur-md`}>
-      <div className="container max-w-screen-2xl flex justify-between items-center gap-8">
+    <header className={cn(
+      headerChange,
+      'fixed left-0 top-0 z-40 flex w-screen select-none justify-between border-b border-cyan/20 bg-void/70 py-3 font-display backdrop-blur-md'
+    )}>
+      <div className="container flex max-w-screen-2xl items-center justify-between gap-8">
 
-        <button type="button" onClick={handleScrollToTop} className={`brand`} aria-label="Scroll to top">
+        <button type="button" onClick={handleScrollToTop}
+          className="whitespace-nowrap font-mono text-xl font-bold tracking-wider text-sun md:text-2xl"
+          aria-label="Scroll to top">
           {`<ezmichaely />`}
         </button>
 
-        <div className='navbar'>
-          <nav className='navbarList'>
-            <Link to="home" activeClass="navLinkActive"
-              spy={true} smooth={true} offset={-76}
-              duration={500} className={`navLink`}>
-              HOME
-            </Link>
-
-            <Link to="about" activeClass="navLinkActive"
-              spy={true} smooth={true} offset={0}
-              duration={500} className={`navLink`}>
-              ABOUT
-            </Link>
-
-            <Link to="projects" activeClass="navLinkActive"
-              spy={true} smooth={true} offset={0}
-              duration={500} className={`navLink`}>
-              PROJECTS
-            </Link>
-
-            <Link to="contact" activeClass="navLinkActive"
-              spy={true} smooth={true} offset={0}
-              duration={500} className={`navLink`}>
-              CONTACT
-            </Link>
+        <div className="hidden w-fit items-center justify-start gap-6 lg:flex">
+          <nav className="flex h-fit w-fit flex-row items-center justify-end gap-8 px-2">
+            {navItems.map(({ to, label, offset }) => (
+              <Link key={to} to={to} activeClass="active"
+                spy={true} smooth={true} offset={offset}
+                duration={500} className={navLink}>
+                {label}
+              </Link>
+            ))}
           </nav>
 
-          <div className="navbarDownload">
-            <ResumeBtn classnames='resumeDownload' />
+          <div className="cursor-pointer bg-sun px-6 text-void transition-colors [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_12px),calc(100%_-_12px)_100%,0_100%,0_12px)] hover:bg-cyan">
+            <ResumeBtn classnames={resumeDownload} />
           </div>
-
         </div>
 
         {!mediaQuery &&
-          <Sheet >
+          <Sheet>
             <SheetTrigger asChild>
               <button type="button" className='lg:hidden border border-transparent hover:border-cyan p-1' aria-label="Open menu">
                 <Menu color={colors.sun} size={24} />
               </button>
             </SheetTrigger>
 
-            {/* //ignore ts-error */}
-            <SheetContent side="right" className='h-full flex justify-center items-start '>
+            <SheetContent side="right" className='flex h-full items-start justify-center'>
               <SheetTitle className="sr-only">Navigation menu</SheetTitle>
               <div className='flex flex-col pt-8'>
-                <nav className='flex justify-center items-center gap-4 flex-col' aria-label="Mobile">
-                  <SheetClose asChild>
-                    <Link to="home" activeClass="navLinkMobileActive"
-                      spy={true} smooth={true} offset={-76}
-                      duration={500} className={`navLinkMobile`}>
-                      HOME
-                    </Link>
-                  </SheetClose>
+                <nav className='flex flex-col items-center justify-center gap-4' aria-label="Mobile">
+                  {navItems.map(({ to, label, offset }) => (
+                    <SheetClose key={to} asChild>
+                      <Link to={to} activeClass="active"
+                        spy={true} smooth={true} offset={offset}
+                        duration={500} className={navLinkMobile}>
+                        {label}
+                      </Link>
+                    </SheetClose>
+                  ))}
 
-                  <SheetClose asChild>
-                    <Link to="about" activeClass="navLinkMobileActive"
-                      spy={true} smooth={true} offset={0}
-                      duration={500} className={`navLinkMobile`}>
-                      ABOUT
-                    </Link>
-                  </SheetClose>
-
-                  <SheetClose asChild>
-                    <Link to="projects" activeClass="navLinkMobileActive"
-                      spy={true} smooth={true} offset={0}
-                      duration={500} className={`navLinkMobile`}>
-                      PROJECTS
-                    </Link>
-                  </SheetClose>
-
-                  <SheetClose asChild>
-                    <Link to="contact" activeClass="navLinkMobileActive"
-                      spy={true} smooth={true} offset={0}
-                      duration={500} className={`navLinkMobile`}>
-                    CONTACT
-                    </Link>
-                  </SheetClose>
-
-                  <div className="navbarMobileDownload">
-                    <ResumeBtn classnames='resumeDownload' />
+                  <div className="cursor-pointer bg-sun px-8 font-display text-void hover:bg-cyan">
+                    <ResumeBtn classnames={resumeDownload} />
                   </div>
                 </nav>
-
-
               </div>
             </SheetContent>
           </Sheet>
