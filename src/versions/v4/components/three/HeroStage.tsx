@@ -14,6 +14,7 @@ const HeroStage = () => {
   const onReady = useCallback(() => setDrawn(true), [])
   return (
     <div className="hero-stage">
+      <div aria-hidden="true" className="hero-glow" />
       <Image src="/img/hero-cyber.jpg" alt="EZ Michael Yucor, illustrated in a neon city at night"
         width={1000} height={1333} priority sizes="(min-width: 1024px) 520px, 80vw"
         className="hero-poster" style={{ opacity: drawn ? 0 : 1 }} />

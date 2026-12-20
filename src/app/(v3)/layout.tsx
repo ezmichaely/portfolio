@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Header, Footer } from "@/versions/v3/components";
-import { poppins, robotoSlab } from "@/versions/v3/assets/fonts";
+import { poppins, display, mono } from "@/versions/v3/assets/fonts";
 import { Analytics } from '@vercel/analytics/react';
 import "@/versions/v3/assets/globals.css";
 
@@ -16,16 +15,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 
-  const cssFonts = `${poppins.variable} ${robotoSlab.variable}`;
+  const cssFonts = `${poppins.variable} ${display.variable} ${mono.variable}`;
 
   return (
     <html lang="en" className={cssFonts} suppressHydrationWarning>
       <body>
-        <Header />
-        <main>
-          {children}
-        </main>
-        <Footer />
+        {children}
         <Analytics />
       </body>
     </html>

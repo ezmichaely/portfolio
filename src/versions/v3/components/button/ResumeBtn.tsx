@@ -3,7 +3,7 @@ import Link from "next/link"
 
 const ResumeBtn = ({classnames} : ResumeBtnProps) => {
   return (
-    <Link href="/v3/pdf/EZ_MICHAEL_YUCOR_CV.pdf"
+    <Link href="/pdf/EZ_MICHAEL_YUCOR_CV.pdf"
       className={classnames}
       rel="noopener noreferrer" download>
       RESUME / CV

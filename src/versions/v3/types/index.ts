@@ -1,4 +1,4 @@
-
+import type { StaticImageData } from 'next/image'
 
 export interface SvgProps {
   width?: number,
@@ -28,4 +28,16 @@ export interface SocialLinkProps {
 export interface SkillsAndTechProps {
   icon?: React.ReactNode
   title?: string,
+}
+
+export interface ProjectProps {
+  key: string,
+  name: string,
+  category: string,
+  img?: StaticImageData,
+  repo?: string,
+  desc: string,
+  stack: string[],
+  url?: string,
+  github?: string,
 }

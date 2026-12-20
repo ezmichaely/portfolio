@@ -1,8 +1,5 @@
 "use client"
 
-/* R3F animates by mutating three.js objects inside useFrame; that is the intended pattern. */
-/* eslint-disable react-hooks/immutability */
-
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -42,13 +39,14 @@ const Field = () => {
 
   return (
     <>
-      <fog attach="fog" args={['#07080f', 6, 34]} />
-      <gridHelper ref={grid} args={[120, 60, '#00F0FF', '#1b2a5c']} position={[0, 0, 0]} />
+      {/* fog starts farther out so the near grid stays bright */}
+      <fog attach="fog" args={['#090b14', 12, 46]} />
+      <gridHelper ref={grid} args={[120, 60, '#22F5FF', '#2a3f7a']} position={[0, 0, 0]} />
       <points ref={pts}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.05} color="#FCEE0A" transparent opacity={0.75} sizeAttenuation />
+        <pointsMaterial size={0.06} color="#FCEE0A" transparent opacity={0.9} sizeAttenuation />
       </points>
     </>
   )
@@ -56,8 +54,12 @@ const Field = () => {
 
 const BackdropScene = () => (
   <Canvas camera={{ position: [0, 1.6, 6], fov: 60, near: 0.1, far: 60 }}
-    dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'low-power' }}>
-    <color attach="background" args={['#07080f']} />
+    dpr={[1, 1.5]}
+    gl={{
+      antialias: false, powerPreference: 'low-power',
+      toneMapping: THREE.LinearToneMapping, toneMappingExposure: 1.15,
+    }}>
+    <color attach="background" args={['#090b14']} />
     <Field />
   </Canvas>
 )

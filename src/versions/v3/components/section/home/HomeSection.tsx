@@ -1,14 +1,14 @@
-import { HomeDetails, HomeImage } from '@/versions/v3/components'
+import HomeDetails from '@/versions/v3/components/section/home/HomeDetails'
+import HeroVisual from '@/versions/v3/components/section/home/HeroVisual'
 
 const HomeSection = () => {
   return (
-    <section id='home' className='min-h-fit overflow-hidden bg-moon'>
-      <div className='relative h-full w-full'>
-        <div className='mx-auto grid w-full max-w-screen-2xl grid-cols-2 gap-x-8'>
-          <HomeDetails />
-          <HomeImage />
+    <section id='home' className="flex min-h-screen items-center overflow-hidden pb-16 pt-28">
+      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-8">
+        <HomeDetails />
+        <div className="order-1 px-4 lg:order-2">
+          <HeroVisual />
         </div>
-        <div className='absolute bottom-0 left-0 z-30 h-full w-full bg-bottom lg:bg-hero' />
       </div>
     </section>
   )

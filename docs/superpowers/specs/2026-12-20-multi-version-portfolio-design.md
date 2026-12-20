@@ -8,11 +8,13 @@ Next 16 / React 19. `/` is an index linking to all of them.
 ## Version map
 | Route | Source | Notes |
 |---|---|---|
-| /v1 | branch `version-01` | purple gradient, Beaufort font. NextUI is NOT really used (provider commented out). |
-| /v2 | branch `version-02-ts` | v1 restructured in TS |
-| /v3 | branch `version-03-complete` | blue/yellow, Next 14 + React 18 originally, ~100 SVG skill icons |
-| /v4 | previous `main` | cyberpunk three.js; code already in `src/versions/v4` |
-| /v5 | `src/versions/v5/page.tsx` | plain fast text page; reuses v4 theme/constants |
+| /v1 | old v1 + old v2 merged | purple gradient, Beaufort font; UI-polished |
+| /v2 | old v3 | blue/yellow, ~100 SVG skill icons; UI-polished |
+| /v3 | v4 minus three.js | cyberpunk, CSS-only hero and backdrop |
+| /v4 | previous `main` | cyberpunk three.js; brighter hero |
+| / (v5) | `src/versions/v5/page.tsx` | plain fast text page; reuses v4 theme/constants |
+
+Old version branches were deleted (2026-12-20); history of the originals lives only in git objects/main history.
 
 ## Approach (chosen: port first, then convert)
 Git-merging the branches is not possible (five different apps). Instead each version is copied

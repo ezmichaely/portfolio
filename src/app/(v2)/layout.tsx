@@ -1,21 +1,36 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Header, Footer } from "@/versions/v2/components";
+import { poppins, robotoSlab } from "@/versions/v2/assets/fonts";
+import { Analytics } from '@vercel/analytics/react';
 import "@/versions/v2/assets/globals.css";
-import { beaufort, markpro, inter } from "@/versions/v2/assets/fonts";
-import { Header, Footer } from "@/versions/v2/components/shared";
+
 
 export const metadata: Metadata = {
-  title: "Portfolio | EZ MICHAEL",
-  description: "A personal portfolio of EZ MICHAEL YUCOR",
+  title: "EZ Michael Yucor | Portfolio",
+  description: "Portfolio of EZ Michael Yucor",
+  authors: {
+    name: 'EZ Michael Yucor',
+    url: 'https://ezmichaely.vercel.app'
+  }
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+
+  const cssFonts = `${poppins.variable} ${robotoSlab.variable}`;
+
   return (
-    <html lang="en" className={`${inter.variable} ${beaufort.variable} ${markpro.variable}`}>
+    <html lang="en" className={cssFonts} suppressHydrationWarning>
       <body>
+        <a href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-sun focus:px-4 focus:py-2 focus:font-robotoSlab focus:font-bold focus:text-moon">
+          Skip to content
+        </a>
         <Header />
-        {children}
+        <main id="main-content">
+          {children}
+        </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

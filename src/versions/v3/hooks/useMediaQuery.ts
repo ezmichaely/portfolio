@@ -6,17 +6,12 @@ export function useMediaQuery(width: number): boolean {
 
   useEffect(() => {
     const media = window.matchMedia(query);
-    const updateMatches = () => {
-      if (media.matches !== matches) {
-        setMatches(media.matches);
-      }
-    };
-    const listener = () => { updateMatches(); };
-    updateMatches(); // Initial check
-    media.addEventListener('change', listener);
+    const updateMatches = () => setMatches(media.matches);
 
-    return () => { media.removeEventListener('change', listener); };
-  }, [query, matches]);
+    updateMatches();
+    media.addEventListener('change', updateMatches);
+    return () => media.removeEventListener('change', updateMatches);
+  }, [query]);
 
   return matches;
 }

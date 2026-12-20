@@ -10,7 +10,7 @@ import { logo_ezy, logo_face } from "@/versions/v1/assets/images";
 gsap.registerPlugin(ScrollToPlugin);
 
 const navLinkClass =
-  'relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-3xl font-semibold uppercase tracking-widest hover:bg-white hover:text-blues-light hover:duration-300 md:w-fit md:px-0 md:py-2 md:text-lg md:before:absolute md:before:left-0 md:before:top-0 md:before:h-1 md:before:w-full md:before:origin-left md:before:scale-x-0 md:before:bg-blues-light md:before:duration-300 md:before:content-[""] md:after:absolute md:after:bottom-0 md:after:left-0 md:after:h-1 md:after:w-full md:after:origin-right md:after:scale-x-0 md:after:bg-blues-light md:after:duration-300 md:after:content-[""] md:hover:bg-transparent md:hover:text-white md:hover:after:scale-x-100';
+  "relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-2xl font-semibold uppercase tracking-widest transition-colors duration-300 hover:bg-white hover:text-blues-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blues-dark md:w-fit md:px-1 md:text-lg md:before:absolute md:before:left-0 md:before:top-0 md:before:h-1 md:before:w-full md:before:origin-left md:before:scale-x-0 md:before:bg-blues-light md:before:transition-transform md:before:duration-300 md:before:content-[''] md:after:absolute md:after:bottom-0 md:after:left-0 md:after:h-1 md:after:w-full md:after:origin-right md:after:scale-x-0 md:after:bg-blues-light md:after:transition-transform md:after:duration-300 md:after:content-[''] md:hover:bg-transparent md:hover:text-white md:hover:after:scale-x-100";
 
 const navLinkActiveClass = "bg-white text-blues-light md:bg-transparent md:text-white md:after:scale-x-100";
 
@@ -27,26 +27,31 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed left-0 top-0 z-40 flex h-24 max-h-24 w-screen select-none items-center bg-blues-dark shadow-xl">
-      <div className="mx-auto flex w-screen max-w-screen-2xl flex-row items-center justify-between px-6 lg:px-14">
-        <div onClick={handleLogo} className="flex w-fit cursor-pointer flex-row items-end">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-24 select-none items-center border-b border-white/10 bg-blues-dark shadow-xl">
+      <div className="mx-auto flex w-full max-w-screen-2xl flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-14">
+        <button
+          type="button"
+          onClick={handleLogo}
+          aria-label="EZ Michael Yucor - scroll to top"
+          className="flex w-fit shrink-0 cursor-pointer flex-row items-end rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blues-dark"
+        >
           <Image
             src={logo_face}
-            alt="logo_face"
+            alt=""
             height={70}
             priority
-            className="hidden sm:flex sm:duration-200 sm:ease-linear"
+            className="hidden h-[70px] w-auto sm:block"
           />
           <Image
             src={logo_ezy}
-            alt="logo_ezy"
+            alt=""
             height={60}
             priority
-            className="-mb-4 flex sm:-mb-1 sm:ml-4 sm:duration-200 sm:ease-linear"
+            className="h-10 w-auto sm:ml-2 sm:h-[60px] md:ml-4"
           />
-        </div>
+        </button>
 
-        <nav className="flex flex-row items-center justify-end gap-6 duration-200 lg:gap-8">
+        <nav aria-label="Primary" className="flex flex-row items-center justify-end gap-1 sm:gap-2 md:gap-6 lg:gap-8">
           {links.map(({ to, label, Icon }) => (
             <Link
               key={to}
@@ -56,10 +61,11 @@ export default function Header() {
               smooth
               offset={-96}
               duration={500}
+              aria-label={label}
               className={navLinkClass}
             >
-              <Icon className="drop-shadow-md duration-300 md:hidden" />
-              <span className="hidden font-markpro duration-300 md:flex">{label}</span>
+              <Icon aria-hidden="true" className="drop-shadow-md md:hidden" />
+              <span className="hidden font-markpro md:flex">{label}</span>
             </Link>
           ))}
         </nav>

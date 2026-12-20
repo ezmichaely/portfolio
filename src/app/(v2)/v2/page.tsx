@@ -1,14 +1,21 @@
-import { Main, About, Projects, Contact } from "@/versions/v2/components/sections";
-import { ScrollTop } from "@/versions/v2/components/shared";
+import {
+  AboutSection, ContactSection,
+  HomeSection, ProjectsSection,
+  ScrollToTop
+} from '@/versions/v2/components'
+import React from 'react'
 
-export default function Page() {
+const HomePage = () => {
   return (
-    <main>
-      <Main />
-      <About />
-      <Projects />
-      <Contact />
-      <ScrollTop />
-    </main>
-  );
+    <>
+      <HomeSection />
+      <AboutSection />
+      <ProjectsSection />
+      <ContactSection />
+
+      <ScrollToTop />
+    </>
+  )
 }
+
+export default HomePage

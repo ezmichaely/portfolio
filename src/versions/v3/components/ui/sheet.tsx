@@ -4,7 +4,7 @@ import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/versions/v3/lib/utils"
+import { cn } from "@/versions/v3/lib/twMerge"
 import { Close } from "@/versions/v3/assets/svg"
 import { colors } from "@/versions/v3/constants/colors"
 
