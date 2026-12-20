@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "outcome": "Remove UX Designer and Graphics Designer hero titles, reword About without graphic-design emphasis; keep Design Archive unless user confirms removal.",
+  "taskType": "ui-change",
+  "requirements": [
+    {
+      "id": "remove-ux-title",
+      "label": "Remove UX Designer from hero typewriter",
+      "priority": "required",
+      "why": "User does not want UX Designer in the rotating titles",
+      "searchTerms": ["copy", "content", "typewriter", "hero"]
+    },
+    {
+      "id": "remove-graphics-title",
+      "label": "Remove Graphics Designer from hero typewriter",
+      "priority": "required",
+      "why": "User asked to remove graphic design positioning",
+      "searchTerms": ["graphic", "graphics", "design", "copy"]
+    },
+    {
+      "id": "reword-about",
+      "label": "Reword About Me paragraphs",
+      "priority": "required",
+      "why": "Align About with frontend/web focus, not graphic design",
+      "searchTerms": ["about", "copywriting", "content", "portfolio"]
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Removing Design Archive section",
+      "why": "User is unsure; leave gallery in place until they confirm"
+    },
+    {
+      "label": "UI redesign or bugfix pass",
+      "why": "Prior ezy brief already covered that; user says UI is fine"
+    },
+    {
+      "label": "components / wow-UI skill",
+      "why": "Copy-only change; no new animated UI needed"
+    }
+  ],
+  "research": [
+    {
+      "kind": "repository",
+      "finding": "Hero titles live in HomeTypeWriter.tsx: Frontend Developer, Graphics Designer, UX Designer, Manga Reader",
+      "source": "src/components/section/home/HomeTypeWriter.tsx"
+    },
+    {
+      "kind": "repository",
+      "finding": "About copy is aboutParagraph in constants; already web-dev oriented but florid; Design Archive is DesignGallery under ProjectSection",
+      "source": "src/constants/index.ts; src/components/section/projects/DesignGallery.tsx"
+    },
+    {
+      "kind": "decision",
+      "finding": "Prior .ezy/brief.json was a recheck/bugfix outcome, which is why content (UX title, About, archive) was not changed",
+      "source": ".ezy/brief.json (previous)"
+    }
+  ]
+}

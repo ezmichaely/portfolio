@@ -1,0 +1,35 @@
+@config "../tailwind.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  @apply box-border;
+}
+
+body {
+  @apply relative min-h-screen w-screen overflow-x-hidden bg-mirage-dark bg-cover bg-no-repeat text-white;
+}
+
+main {
+  @apply my-[96px] flex flex-col items-center justify-start;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-mirage-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-t from-blues-light to-blues-dark;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-t from-blues-light to-blues-dark opacity-80;
+}
