@@ -36,26 +36,11 @@ const resumeLink =
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false)
-  const [headerHidden, setHeaderHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    let lastY = window.scrollY
-
-    const handleScroll = () => {
-      const y = window.scrollY
-      setScrolled(y >= 60)
-
-      if (y <= 160) {
-        setHeaderHidden(false)
-      } else if (Math.abs(y - lastY) > 8) {
-        // Hide while scrolling down, bring it back on the way up.
-        setHeaderHidden(y > lastY)
-      }
-
-      lastY = y
-    }
+    const handleScroll = () => setScrolled(window.scrollY >= 60)
 
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -67,11 +52,7 @@ const Header = () => {
   }
 
   return (
-    <motion.header
-      initial={false}
-      animate={{ y: headerHidden && !reduceMotion ? '-110%' : 0 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      onFocusCapture={() => setHeaderHidden(false)}
+    <header
       className={cn(
         'fixed left-0 top-0 z-40 flex w-full select-none justify-between py-4 font-robotoSlab backdrop-blur-lg transition-[background-color,box-shadow] duration-300 ease-linear',
         scrolled ? 'bg-moon/85 shadow-lg' : 'bg-moon/50 shadow-none'
@@ -144,7 +125,7 @@ const Header = () => {
           </SheetContent>
         </Sheet>
       </div>
-    </motion.header>
+    </header>
   )
 }
 

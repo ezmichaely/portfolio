@@ -15,7 +15,8 @@ const HomeImage = () => {
           <div className={`hero-slide z-10 bg-lightWhite ${parallelogram}`} />
           <div className={`hero-slide z-10 bg-lightBlue [animation-delay:120ms] ${parallelogram}`} />
 
-          <div className='hero-slide relative z-20 [animation-delay:240ms]'>
+          {/* Fixed width keeps the last stripe flush with the others, whatever size the photo renders at. */}
+          <div className='hero-slide relative z-20 w-[169px] shrink-0 [animation-delay:240ms]'>
             <Image
               src={heroImage}
               alt={alt}
