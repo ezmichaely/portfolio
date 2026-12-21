@@ -22,7 +22,7 @@ export default function Footer() {
             type="button"
             onClick={handleLogo}
             aria-label="EZ Michael Yucor - scroll to top"
-            className="flex w-fit cursor-pointer flex-row items-end justify-center gap-x-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blues-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#E8EAEE] md:flex-col md:items-center md:gap-y-3"
+            className="flex w-fit cursor-pointer flex-col items-center justify-center gap-y-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blues-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#E8EAEE]"
           >
             <Image src={logo_face} alt="" height={64} className="h-16 w-auto" />
             <Image src={logo_ezyDark} alt="" height={60} className="h-10 w-auto md:h-auto" />
