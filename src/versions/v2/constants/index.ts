@@ -23,9 +23,6 @@ import {
   SQLite,
   Firebase,
   Redux,
-  AdobeIllustrator,
-  AdobePhotoshop,
-  AdobeXD,
   Figma,
   Git,
   GithubDesktop,
@@ -187,26 +184,6 @@ export const backEnd: SkillsAndTechProps[] = [
   },
 ]
 
-export const graphics: SkillsAndTechProps[] = [
-  {
-    icon: AdobeIllustrator({ height: 50, radius: 20 }),
-    title: 'Illustrator',
-  },
-  {
-    icon: AdobePhotoshop({ height: 50, radius: 20 }),
-    title: 'Photoshop',
-  },
-  {
-    icon: AdobeXD({ height: 50, radius: 20 }),
-    title: 'Adobe XD',
-  },
-  {
-    icon: Figma({ height: 50, radius: 20 }),
-    title: 'Figma',
-  },
-
-]
-
 export const toolsTech: SkillsAndTechProps[] = [
   {
     icon: Firebase({ height: 50, radius: 20 }),
@@ -223,6 +200,10 @@ export const toolsTech: SkillsAndTechProps[] = [
   {
     icon: VSCode({ height: 50, radius: 20 }),
     title: 'VSCode',
+  },
+  {
+    icon: Figma({ height: 50, radius: 20 }),
+    title: 'Figma',
   },
 ]
 

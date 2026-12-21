@@ -19,7 +19,7 @@ const SkillTabs = ({ groups }: { groups: SkillGroupProps[] }) => {
     <Tabs value={active} onValueChange={setActive} className="w-full">
       <TabsList
         aria-label="Skill categories"
-        className="mx-auto grid h-auto w-full max-w-2xl grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-moon/70 p-1.5 font-robotoSlab backdrop-blur-sm xs:grid-cols-4"
+        className="mx-auto grid h-auto w-full max-w-2xl grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-moon/70 p-1.5 font-robotoSlab backdrop-blur-sm"
       >
         {groups.map((group) => (
           <TabsTrigger
@@ -39,7 +39,7 @@ const SkillTabs = ({ groups }: { groups: SkillGroupProps[] }) => {
               {group.label}
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none transition-colors",
+                  "hidden rounded-full px-1.5 py-0.5 text-[9px] xs:inline font-bold leading-none transition-colors",
                   active === group.value
                     ? "bg-moon/15 text-moon"
                     : "bg-white/10 text-lightWhite/60 group-hover:text-sun"

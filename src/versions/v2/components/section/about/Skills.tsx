@@ -1,4 +1,4 @@
-import { backEnd, frontEnd, graphics, toolsTech } from "@/versions/v2/constants"
+import { backEnd, frontEnd, toolsTech } from "@/versions/v2/constants"
 import type { SkillGroupProps } from "@/versions/v2/types"
 import SkillTabs from "@/versions/v2/components/section/about/SkillTabs"
 import Reveal from "@/versions/v2/components/common/motion/Reveal"
@@ -6,7 +6,6 @@ import Reveal from "@/versions/v2/components/common/motion/Reveal"
 const groups: SkillGroupProps[] = [
   { value: "frontend", label: "Frontend", items: frontEnd },
   { value: "backend", label: "Backend", items: backEnd },
-  { value: "graphics", label: "Graphics", items: graphics },
   { value: "tools", label: "Tools", items: toolsTech },
 ]
 
@@ -34,7 +33,7 @@ const Skills = () => {
               Skills &amp; Technologies
             </h3>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-lightWhite/70">
-              {totalSkills} technologies across four disciplines &mdash; pick a category and dive in.
+              {totalSkills} technologies across three disciplines &mdash; pick a category and dive in.
             </p>
           </Reveal>
 
