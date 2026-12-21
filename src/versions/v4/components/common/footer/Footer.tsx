@@ -1,4 +1,4 @@
-import React from 'react'
+import Link from 'next/link'
 
 const Footer = () => {
   return (
@@ -9,6 +9,9 @@ const Footer = () => {
           <span className='font-bold text-sun'>&nbsp;EZ MICHAEL YUCOR</span>
           <span className='text-cyan'>&nbsp;::&nbsp;SYS.ONLINE</span>
         </p>
+        <Link href='/versions' className='mt-2 inline-block font-mono text-sm tracking-widest text-cyan underline underline-offset-4 hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan'>
+          All versions
+        </Link>
       </div>
     </footer>
   )
