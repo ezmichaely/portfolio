@@ -25,8 +25,6 @@ import mongodb from "~/v1/stacks/mongodb.svg";
 import mysql from "~/v1/stacks/mysql.svg";
 import nextjs from "~/v1/stacks/nextjs.svg";
 import node from "~/v1/stacks/node.svg";
-import photoshop from "~/v1/stacks/photoshop.svg";
-import illustrator from "~/v1/stacks/illustrator.svg";
 import php from "~/v1/stacks/php.svg";
 import postman from "~/v1/stacks/postman.svg";
 import python from "~/v1/stacks/python.svg";
@@ -70,8 +68,6 @@ export {
   mysql,
   nextjs,
   node,
-  photoshop,
-  illustrator,
   php,
   postman,
   python,
