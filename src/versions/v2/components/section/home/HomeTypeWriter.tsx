@@ -9,8 +9,6 @@ const HomeTypeWriter = () => {
         '<Frontend Developer />',
         // '<Web Developer />',
         // '<Web Designer />',
-        '<Graphics Designer />',
-        '<UX Designer />',
         '<Manga Reader />'
       ]}
       cursor

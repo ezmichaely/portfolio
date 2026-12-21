@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Header, Footer } from "@/versions/v2/components";
+import { Header, Footer, MotionProvider } from "@/versions/v2/components";
 import { poppins, robotoSlab } from "@/versions/v2/assets/fonts";
 import { Analytics } from '@vercel/analytics/react';
 import "@/versions/v2/assets/globals.css";
@@ -21,15 +21,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cssFonts} suppressHydrationWarning>
       <body>
-        <a href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-sun focus:px-4 focus:py-2 focus:font-robotoSlab focus:font-bold focus:text-moon">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main-content">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <a href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-sun focus:px-4 focus:py-2 focus:font-robotoSlab focus:font-bold focus:text-moon">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main-content">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

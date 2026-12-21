@@ -37,17 +37,6 @@ import {
   jungnanum,
   supermanDairy,
   norsuelcms,
-  desFiesta,
-  dwightTarp,
-  dwightTshirt,
-  infoSteamos,
-  logo_ducking,
-  logo_farmigs,
-  logo_rems,
-  tayok_menu,
-  tayok_opening,
-  tayok_sessionistas,
-  tayok_vibes,
 } from "@/versions/v1/assets/images";
 
 export interface FooterDetail {
@@ -65,7 +54,6 @@ export interface Social {
 export interface AboutItem {
   title: string;
   content: string;
-  content2: string;
 }
 
 export interface TechStack {
@@ -87,11 +75,6 @@ export interface Project {
   github?: string;
 }
 
-export interface GalleryDesign {
-  src: StaticImageData;
-  key: string;
-}
-
 export const footerDetails: FooterDetail[] = [
   {
     title: "Name",
@@ -109,7 +92,7 @@ export const footerDetails: FooterDetail[] = [
   },
 ];
 
-export const copyRights = "Copyright ⓒ 2023 | EZY. All Rights Reserved";
+export const copyRights = "© 2026 EZY. All rights reserved.";
 
 export const socials: Social[] = [
   {
@@ -138,16 +121,12 @@ export const about: AboutItem[] = [
   {
     title: "intro",
     content:
-      "👋 Hello! I'm EZ Michael Yucor, a web developer passionate about creating captivating and functional websites. Proficient in HTML, CSS, JavaScript, React, Node.js, and MongoDB, I offer end-to-end web solutions.",
-    content2:
-      "👋 Greetings! I'm EZ Michael Yucor, an enthusiastic web developer dedicated to crafting remarkable digital experiences. Proficient in HTML, CSS, and JavaScript, I specialize in designing visually captivating and highly functional websites. Whether it's harnessing the power of front-end frameworks like React or leveraging back-end tools such as Node.js and MongoDB, I possess the skills to provide end-to-end solutions.",
+      "I'm EZ Michael Yucor, a front-end developer. I build websites and web apps with HTML, CSS and JavaScript, mainly using React, Next.js and Tailwind CSS, and I work with Node.js, PHP and MongoDB when a project needs a back end.",
   },
   {
-    title: "design",
+    title: "approach",
     content:
-      "🎨 With a focus on design, I create projects that function seamlessly and visually captivate users. My diverse portfolio highlights my commitment to collaboration, communication, and delivering exceptional results. Explore my work and let's discuss bringing your web development ideas to life!",
-    content2:
-      "🎨 Placing a strong emphasis on design, I ensure that each project not only operates seamlessly but also captivates users aesthetically. My portfolio showcases a diverse array of projects, underscoring my commitment to collaborative work, effective communication, and consistently delivering exceptional outcomes. Feel free to explore my work, and don't hesitate to reach out so we can discuss how we might bring your web development visions to reality!",
+      "My work ranges from landing pages and admin systems to an e-learning platform. I focus on clear interfaces, readable code and pages that are easy to use on any screen.",
   },
 ];
 
@@ -168,56 +147,56 @@ export const techStacks: TechStack[] = [
   },
   {
     key: "js",
-    name: "JAVASCRIPT",
+    name: "JavaScript",
     icon: javascript,
     height: 60,
     width: 60,
   },
   {
     key: "bootstrap",
-    name: "BOOTSTRAP",
+    name: "Bootstrap",
     icon: bootstrap,
     height: 34,
     width: 40,
   },
   {
     key: "sass",
-    name: "SASS",
+    name: "Sass",
     icon: sass,
     height: 30,
     width: 35,
   },
   {
     key: "tailwind",
-    name: "TAILWIND",
+    name: "Tailwind CSS",
     icon: tailwindcss,
     height: 35,
     width: 38,
   },
   {
     key: "reactjs",
-    name: "REACTJS",
+    name: "React",
     icon: react,
     height: 30,
     width: 30,
   },
   {
     key: "jquery",
-    name: "JQUERY",
+    name: "jQuery",
     icon: jquery,
     height: 30,
     width: 110,
   },
   {
     key: "nextjs",
-    name: "NEXTJS",
+    name: "Next.js",
     icon: nextjs,
     height: 30,
     width: 30,
   },
   {
     key: "typescript",
-    name: "TYPESCRIPT",
+    name: "TypeScript",
     icon: typescript,
     height: 30,
     width: 30,
@@ -267,7 +246,7 @@ export const techStacks: TechStack[] = [
   },
   {
     key: "git",
-    name: "GIT",
+    name: "Git",
     url: "https://git-scm.com/",
     icon: git,
     height: 30,
@@ -275,21 +254,21 @@ export const techStacks: TechStack[] = [
   },
   {
     key: "github_desktop",
-    name: "GITHUB DESKTOP",
+    name: "GitHub Desktop",
     icon: githubLogo,
     height: 30,
     width: 30,
   },
   {
     key: "postman",
-    name: "POSTMAN",
+    name: "Postman",
     icon: postman,
     height: 30,
     width: 30,
   },
   {
     key: "figma",
-    name: "FIGMA",
+    name: "Figma",
     icon: figma,
     height: 30,
     width: 30,
@@ -315,48 +294,34 @@ export const projectsData: Project[] = [
     key: "lodong",
     name: "Lodong.co.kr",
     img: lodong,
-    desc: "A landing page for a tech company",
+    desc: "A landing page for a tech company.",
     url: "https://lodongsite.vercel.app",
-    stack: ["HTML5", "NEXT.JS", "Tailwind CSS"],
+    stack: ["HTML5", "Next.js", "Tailwind CSS"],
     github: "https://github.com/ezmichaely/lodongsite_",
   },
   {
     key: "jungnanum",
     name: "Jungnanum",
     img: jungnanum,
-    desc: "A landing page with complete an admin management system. This facilitated the addition of products and incorporated a personality test questionnaire. (already submitted to client using vanilla js, practice converting it in nextjs (unfinished))",
+    desc: "A landing page with an admin management system for adding products, plus a personality test questionnaire. Delivered to the client in vanilla JavaScript; I'm converting it to Next.js as a practice project (in progress).",
     url: "https://jungnanum-git-main-ezmichaely.vercel.app/register",
-    stack: ["HTML5", "CSS3", "BOOTSTRAP", "SASS", "JAVASCRIPT"],
+    stack: ["HTML5", "CSS3", "Bootstrap", "Sass", "JavaScript"],
     github: "https://github.com/ezmichaely/ld.jungnanum",
   },
   {
     key: "supermandiary",
     name: "Superman Diary",
     img: supermanDairy,
-    desc: "This system encompassed communication management, constructor and technician team oversight, order and contract management, technician scheduling, and a content management system. It even featured a raffle management system to award prizes to various tenants.",
-    stack: ["REACT.JS", "EXPRESS.S", "NODE.JS", "FIREBASE", "SOCKET.IO"],
+    desc: "A management system for team communication, constructor and technician coordination, orders and contracts, scheduling and content management, with a raffle system for awarding prizes to tenants.",
+    stack: ["React", "Express.js", "Node.js", "Firebase", "Socket.IO"],
     github: "https://github.com/ezmichaely/ld.supermandiary",
   },
   {
     key: "norsuelcms",
     name: "NORSU-eLCMS",
     img: norsuelcms,
-    desc: "An elearning platform for students with social media / content management. This System also includes student assignment, quizzes and more management.",
-    stack: ["HTML5", "CSS3", "BOOTSTRAP", "JAVASCRIPT", "PHP", "MYSQL"],
+    desc: "An e-learning platform for students that combines social and content management with assignments, quizzes and other classroom tools.",
+    stack: ["HTML5", "CSS3", "Bootstrap", "JavaScript", "PHP", "MySQL"],
     github: "https://github.com/ezmichaely/norsu_elcms",
   },
-];
-
-export const galleryDesigns: GalleryDesign[] = [
-  { src: desFiesta, key: "desFiesta" },
-  { src: dwightTarp, key: "dwightTarp" },
-  { src: dwightTshirt, key: "dwightTshirt" },
-  { src: infoSteamos, key: "infoSteamos" },
-  { src: logo_ducking, key: "logo_ducking" },
-  { src: logo_farmigs, key: "logo_farmigs" },
-  { src: logo_rems, key: "logo_rems" },
-  { src: tayok_menu, key: "tayok_menu" },
-  { src: tayok_opening, key: "tayok_opening" },
-  { src: tayok_sessionistas, key: "tayok_sessionistas" },
-  { src: tayok_vibes, key: "tayok_vibes" },
 ];

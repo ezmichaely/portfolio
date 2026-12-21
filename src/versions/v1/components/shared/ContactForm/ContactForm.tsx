@@ -48,7 +48,7 @@ export default function ContactForm() {
               id="contact-name"
               name="name"
               autoComplete="name"
-              placeholder="Juan Dela Cruz"
+              placeholder="Your name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
             />

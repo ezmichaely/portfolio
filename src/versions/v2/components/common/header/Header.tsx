@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Link } from 'react-scroll'
+import { motion, useReducedMotion } from 'framer-motion'
 import { gsap } from "gsap"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
 import { ResumeBtn } from "@/versions/v2/components"
@@ -36,32 +37,36 @@ const resumeLink =
 const Header = () => {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY >= 60)
+
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const handleScrollToTop = () => {
-    gsap.to(window, { duration: 0.5, scrollTo: 0 })
+    gsap.to(window, { duration: reduceMotion ? 0 : 0.5, scrollTo: 0 })
   }
 
   return (
     <header
       className={cn(
-        'fixed left-0 top-0 z-40 flex w-full select-none justify-between bg-moon/50 py-4 font-robotoSlab backdrop-blur-lg duration-300 ease-linear',
-        scrolled ? 'shadow-lg' : 'shadow-none'
+        'fixed left-0 top-0 z-40 flex w-full select-none justify-between py-4 font-robotoSlab backdrop-blur-lg transition-[background-color,box-shadow] duration-300 ease-linear',
+        scrolled ? 'bg-moon/85 shadow-lg' : 'bg-moon/50 shadow-none'
       )}
     >
       <div className="container flex max-w-screen-2xl items-center justify-between gap-8">
-        <button
+        <motion.button
           onClick={handleScrollToTop}
+          whileHover={reduceMotion ? undefined : { scale: 1.04 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.96 }}
           className="whitespace-nowrap rounded-sm text-2xl font-semibold tracking-wider text-sun drop-shadow-xl transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-moon"
         >
           {`<ezmichaely />`}
-        </button>
+        </motion.button>
 
         <div className="hidden w-fit items-center justify-start overflow-hidden lg:flex">
           <nav
@@ -83,12 +88,13 @@ const Header = () => {
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <button
+            <motion.button
               aria-label="Open navigation menu"
+              whileTap={reduceMotion ? undefined : { scale: 0.9 }}
               className='rounded-sm border border-transparent p-1.5 transition-colors hover:border-sun focus-visible:border-sun focus-visible:outline-none lg:hidden'
             >
               <Menu color={colors.sun} size={24} />
-            </button>
+            </motion.button>
           </SheetTrigger>
 
           <SheetContent

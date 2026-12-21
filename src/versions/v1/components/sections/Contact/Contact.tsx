@@ -11,12 +11,12 @@ export default function Contact() {
           <div className="font-inter text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[40px]">
             <h3>
               Let&rsquo;s connect.
-              <br className="hidden sm:block" /> Tell me about your project needs.
+              <br className="hidden sm:block" /> Tell me about your project.
             </h3>
           </div>
 
           <p className="font-markpro text-lg font-bold tracking-widest text-[#FEBE67] lg:text-2xl">
-            I will make things possible.
+            I build landing pages, dashboards and web apps.
           </p>
         </div>
 

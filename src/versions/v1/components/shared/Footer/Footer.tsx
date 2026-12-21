@@ -65,6 +65,12 @@ export default function Footer() {
           <p className="text-center font-markpro text-xs font-semibold tracking-wide text-mirage-dark/80">
             {copyRights}
           </p>
+          <Link
+            href="/versions"
+            className="rounded font-markpro text-xs font-bold tracking-wide text-mirage-dark underline underline-offset-4 hover:text-blues-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blues-light"
+          >
+            All versions
+          </Link>
         </div>
       </div>
     </footer>
