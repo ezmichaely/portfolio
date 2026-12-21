@@ -98,11 +98,11 @@ export const projectsData: ProjectProps[] = [
 ]
 
 export const aboutParagraph = [
-  `👋 Greetings! I'm <span>EZ Michael Yucor</span>, a passionate <span>web developer</span> hailing from the <span>Philippines</span>. My journey began as a graduate with a <span>Bachelor of Science in Information Technology</span>, marking the inception of my love for crafting remarkable digital experiences.`,
+  `I'm <span>EZ Michael Yucor</span>, a <span>web developer</span> from the <span>Philippines</span> with a <span>Bachelor of Science in Information Technology</span>. That degree is where building for the web went from coursework to something I genuinely enjoy.`,
 
-  `🎨 My passion for <span>manhwa, manga, and anime</span> serves as a wellspring for creativity, inspiring my expertise in <span>design and web interactions</span>. Specializing in <span>crafting visually captivating and highly functional websites</span>, I proficiently utilize <span>HTML, CSS, and JavaScript</span> to breathe life into designs and elevate user experiences with frameworks like <span>React</span>. Beyond the front end, I seamlessly navigate back-end technologies such as <span>Node.js and MongoDB</span>, providing <span>end-to-end solutions</span> for a seamless development experience.`,
+  `On the front end, I build responsive, easy-to-use sites with <span>HTML, CSS, JavaScript</span> and <span>React</span>. On the back end, I work with <span>Node.js</span> and <span>MongoDB</span>, so I can take a project <span>from interface to database</span>.`,
 
-  `✉️ Feel free to explore my work, and <span>don't</span> hesitate to reach out. I'm always eager to discuss how we might bring your <span>web development visions</span> to reality! Whether it's refining <span>user interactions</span>, implementing <span>cutting-edge design elements</span>, or creating a <span>robust web presence</span>, I'm here to turn your ideas into <span>digital masterpieces</span>.`
+  `Off the clock, I'm into <span>manga, manhwa and anime</span>. Have a project or a role in mind? Look through my work and <span>send me a message</span>.`
 ];
 
 export const frontEnd: SkillsAndTechProps[] = [

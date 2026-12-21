@@ -23,8 +23,8 @@ const HomeImage = () => {
               src={heroImage}
               alt={alt}
               priority
-              sizes='(max-width: 1024px) 100vw, 50vw'
-              className='-ml-[76px] mt-[100px] h-[400px] w-auto min-w-fit duration-200 ease-linear lg:-ml-[292px] lg:mb-0 lg:h-fit'
+              sizes='600px'
+              className='-ml-[76px] mt-[100px] h-[400px] w-auto min-w-fit duration-200 ease-linear lg:-ml-[292px] lg:mb-0 lg:h-[min(85vh,774px)]'
             />
           </div>
 
