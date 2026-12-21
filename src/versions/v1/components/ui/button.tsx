@@ -8,11 +8,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         resume:
-          "rounded-xl border-2 border-blues-light bg-blues-dark px-6 py-4 text-sm uppercase tracking-wider text-white hover:bg-blues-light focus-visible:ring-blues-dark focus-visible:ring-offset-white",
+          "rounded-xl border-2 border-blues-light bg-blues-dark px-8 py-4 text-base uppercase tracking-wider text-white hover:bg-blues-light focus-visible:ring-blues-dark focus-visible:ring-offset-white",
         live:
-          "min-h-[44px] rounded border border-blues-light bg-blues-light px-3 py-2 text-xs uppercase tracking-wide text-white hover:border-blues-dark hover:bg-blues-dark focus-visible:ring-blues-dark focus-visible:ring-offset-white",
+          "min-h-[44px] rounded border border-blues-light bg-blues-light px-4 py-2 text-sm uppercase tracking-wide text-white hover:border-blues-dark hover:bg-blues-dark focus-visible:ring-blues-dark focus-visible:ring-offset-white",
         outline:
-          "min-h-[44px] rounded border border-blues-light bg-transparent px-3 py-2 text-xs uppercase tracking-wide text-blues-light hover:bg-blues-light hover:text-white focus-visible:ring-blues-dark focus-visible:ring-offset-white",
+          "min-h-[44px] rounded border border-blues-light bg-transparent px-4 py-2 text-sm uppercase tracking-wide text-blues-light hover:bg-blues-light hover:text-white focus-visible:ring-blues-dark focus-visible:ring-offset-white",
         submit:
           "w-full rounded-lg bg-submit p-3 text-center text-xl font-bold tracking-widest text-white duration-500 ease-out hover:bg-reverse focus-visible:ring-mirage-dark focus-visible:ring-offset-accent",
       },

@@ -29,7 +29,7 @@ export default function About() {
 
       <div className="w-full">
         <h3 className="mb-4 font-inter text-xl font-semibold text-accent sm:text-2xl">Tech Stack</h3>
-        <ul className="grid w-full grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-9">
+        <ul className="grid w-full grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
           {techStacks.map((data) => (
             <li
               key={data.key}
@@ -40,7 +40,7 @@ export default function About() {
                 alt={`${data.name} logo`}
                 className="h-9 w-auto object-contain drop-shadow"
               />
-              <span className="text-center font-inter text-[11px] font-medium uppercase tracking-wide text-white/80">
+              <span className="text-center font-inter text-[11px] font-medium sm:text-xs uppercase tracking-wide text-white/80">
                 {data.name}
               </span>
             </li>

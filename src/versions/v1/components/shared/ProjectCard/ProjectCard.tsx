@@ -14,7 +14,7 @@ export default function ProjectCard({ details }: { details: Project }) {
           src={details.img}
           alt={`${details.name} project screenshot`}
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-blues-dark via-blues-dark/80 to-transparent p-4 pt-12">
@@ -23,7 +23,7 @@ export default function ProjectCard({ details }: { details: Project }) {
       </div>
 
       <div className="flex grow flex-col gap-5 p-5">
-        <p className="grow font-inter text-sm leading-relaxed text-mirage-dark/80">{details.desc}</p>
+        <p className="grow font-inter text-base leading-relaxed text-mirage-dark/80">{details.desc}</p>
 
         <div className="flex flex-wrap items-center gap-2">
           {details.url && (
@@ -53,7 +53,7 @@ export default function ProjectCard({ details }: { details: Project }) {
         </div>
 
         <div className="border-t border-blues-light/20 pt-4">
-          <h5 className="font-markpro text-xs uppercase tracking-widest text-blues-dark/70">Tech used</h5>
+          <h5 className="font-markpro text-sm uppercase tracking-widest text-blues-dark/70">Tech used</h5>
           <div className="mt-2 flex flex-row flex-wrap items-start justify-start gap-1.5">
             {details.stack.map((data) => (
               <Badge key={data}>{data}</Badge>
