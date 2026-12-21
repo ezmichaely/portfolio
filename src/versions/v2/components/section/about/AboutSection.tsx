@@ -16,7 +16,7 @@ const AboutSection = () => {
             </h2>
           </Reveal>
 
-          <Stagger className='my-8 grid grid-cols-1 gap-8 lg:grid-cols-2' stagger={0.12}>
+          <Stagger className='my-8 grid grid-cols-1 gap-8 lg:grid-cols-2' stagger={0.08}>
             <StaggerItem className='flex h-full w-full items-start justify-center'>
               <ProfileImage />
             </StaggerItem>

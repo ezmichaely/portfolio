@@ -21,7 +21,7 @@ const ContactSection = () => {
 
         <Stagger
           className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-5 lg:gap-10"
-          stagger={0.12}
+          stagger={0.08}
         >
           <StaggerItem className="lg:col-span-2">
             <ContactInfo />

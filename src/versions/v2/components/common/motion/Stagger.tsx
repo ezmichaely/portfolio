@@ -24,7 +24,7 @@ export const Stagger = ({
   stagger = 0.08,
   delay = 0,
   once = true,
-  amount = 0.2,
+  amount = 0.1,
 }: StaggerProps) => (
   <motion.div
     className={className}
@@ -43,7 +43,7 @@ type StaggerItemProps = {
   y?: number
 }
 
-export const StaggerItem = ({ children, className, y = 18 }: StaggerItemProps) => (
+export const StaggerItem = ({ children, className, y = 14 }: StaggerItemProps) => (
   <motion.div className={className} variants={fadeUp(y)}>
     {children}
   </motion.div>

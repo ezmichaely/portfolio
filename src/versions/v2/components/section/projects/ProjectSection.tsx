@@ -20,7 +20,7 @@ const ProjectsSection = () => {
 
         <Stagger
           className='mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:gap-8'
-          stagger={0.1}
+          stagger={0.08}
           amount={0.05}
         >
           {projectsData.map((project) => (
