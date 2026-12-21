@@ -33,7 +33,7 @@ const HomeDetails = () => {
               <HomeTypeWriter />
             </p>
           </StaggerItem>
-          <span className='sr-only'>Frontend Developer, Graphics Designer, UX Designer</span>
+          <span className='sr-only'>Frontend Developer, Manga Reader</span>
         </div>
 
         <StaggerItem className='flex w-full items-center justify-center gap-4 sm:gap-5 lg:justify-start'>
