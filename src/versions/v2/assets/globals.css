@@ -126,3 +126,15 @@ main, section {
 #about {
   @apply z-30
 }
+
+/* Hero stripes and photo slide in from the right. Uses `translate`, so it stacks with the stripes' rotate transform. */
+@keyframes hero-slide {
+  from { translate: 100vw 0; }
+}
+
+/* In the components layer so the per-element [animation-delay] utilities win over the shorthand. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-slide { animation: hero-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  }
+}
